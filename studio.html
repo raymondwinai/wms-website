@@ -335,6 +335,8 @@
   /* ---------- HERO PRICE ---------- */
   .hero-price{ display:inline-flex; align-items:baseline; justify-content:center; gap:10px; }
   .hp-from, .hp-unit{ font-family:var(--display); font-size:clamp(18px,2vw,22px); font-weight:500; color:var(--mute); letter-spacing:-.01em; }
+  .hp-after{ display:inline-flex; align-items:center; padding:6px 14px; border-radius:980px; font-family:var(--display); font-size:clamp(17px,1.8vw,20px); font-weight:500;
+    color:var(--accent-ink); background:var(--accent-soft); border:1px solid rgba(224,145,58,.3); }
   .hp-fig{ font-family:var(--display); font-size:clamp(56px,8vw,88px); font-weight:500; letter-spacing:-.04em; line-height:1; font-variant-numeric:lining-nums tabular-nums; }
 
   /* ---------- PHONE SECTION TABS (second row of the sticky header) ---------- */
@@ -512,9 +514,10 @@
     <div class="hero-price mt-7 reveal d3">
       <span class="hp-from">From</span>
       <span class="hp-fig grad">$250</span>
-      <span class="hp-unit">an hour</span>
+      <span class="hp-unit">for the 1st hour</span>
     </div>
-    <p class="hint mt-2 reveal d3">No GST · Free reschedule up to 48 hours before</p>
+    <div class="mt-3 reveal d3"><span class="hp-after">then $220/hr after</span></div>
+    <p class="hint mt-3 reveal d3">No GST · Free reschedule up to 48 hours before</p>
     <div class="mt-7 flex flex-wrap justify-center gap-3 reveal d3">
       <a href="#book" class="btn btn-primary">Book a session <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#sets" class="btn btn-ghost">See the sets and rates</a>
