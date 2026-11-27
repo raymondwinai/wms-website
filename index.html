@@ -304,6 +304,53 @@
     .pick-go{ position:absolute; top:22px; right:22px; }
   }
 
+  /* ---------- CLIENT RESULTS (case studies) ---------- */
+  .tb{ overflow:hidden; mask-image:linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image:linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+  .tb-track{ display:flex; gap:10px; width:max-content; animation:tb-scroll 48s linear infinite; }
+  .tb:hover .tb-track{ animation-play-state:paused; }
+  @keyframes tb-scroll{ to{ transform:translateX(calc(-50% - 5px)); } }
+  .tb-item{ display:flex; align-items:center; gap:10px; padding:7px 16px 7px 7px; border-radius:980px; background:var(--card); border:1px solid var(--hair); white-space:nowrap; }
+  .tb-item img{ width:38px; height:38px; border-radius:50%; object-fit:cover; object-position:center 20%; }
+  .tb-item b{ display:block; font-size:14px; font-weight:600; color:var(--ink); }
+  .tb-item span span{ display:block; font-size:12px; color:var(--dim); }
+  @media (prefers-reduced-motion:reduce){ .tb{ overflow-x:auto; } }
+  .cs-card{ display:grid; overflow:hidden; }
+  @media (min-width:900px){ .cs-card{ grid-template-columns:1.3fr 1fr; } }
+  .cs-body{ padding:22px; }
+  @media (min-width:768px){ .cs-body{ padding:32px; } }
+  .cs-who{ display:flex; align-items:center; gap:12px; }
+  .cs-face{ width:52px; height:52px; border-radius:50%; object-fit:cover; flex:none; box-shadow:0 0 0 2px #141210, 0 0 0 3.5px rgba(224,145,58,.6); }
+  .cs-name{ font-family:var(--display); font-size:20px; font-weight:500; letter-spacing:-.015em; }
+  .cs-metric{ margin-top:22px; font-family:var(--display); font-size:clamp(44px,6vw,64px); font-weight:500; letter-spacing:-.04em; line-height:1; font-variant-numeric:lining-nums tabular-nums; }
+  .cs-label{ margin-top:8px; font-size:12.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); }
+  .cs-rule{ width:56px; height:2px; border-radius:2px; background:var(--accent); margin:16px 0; }
+  .cs-story{ font-size:15.5px; line-height:1.65; color:var(--ink); opacity:.88; max-width:60ch; }
+  .cs-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px; padding-top:18px; border-top:1px solid var(--hair); }
+  .cs-stat{ font-family:var(--display); font-size:26px; font-weight:500; letter-spacing:-.025em; line-height:1; }
+  .cs-reels{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 22px 22px; }
+  @media (min-width:900px){ .cs-reels{ padding:18px; background:rgba(255,255,255,.025); border-left:1px solid var(--hair); align-content:center; } }
+  .cs-reel{ display:block; border-radius:16px; }
+  .cs-thumb{ position:relative; display:block; aspect-ratio:9/13; border-radius:14px; overflow:hidden; background:var(--fill); }
+  .cs-thumb img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s var(--ease); }
+  .cs-thumb::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.45), transparent 45%); }
+  .cs-play{ position:absolute; z-index:2; left:50%; top:50%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(255,255,255,.88); color:#1a1206; transition:transform .35s var(--ease); }
+  .cs-play svg{ width:16px; height:16px; margin-left:2px; }
+  .cs-cap{ display:block; margin-top:8px; font-size:12.5px; line-height:1.35; color:var(--mute); }
+  .cs-reel:hover .cs-thumb img{ transform:scale(1.04); }
+  .cs-reel:hover .cs-play{ transform:scale(1.08); }
+  .cs-reel:active{ transform:scale(.985); transition:transform .12s ease; }
+  .cs-reel:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+  .person{ display:flex; flex-direction:column; overflow:hidden; transition:transform .4s var(--ease), border-color .25s ease; }
+  .person-ph{ display:block; aspect-ratio:4/5; overflow:hidden; background:var(--fill); }
+  .person-ph img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s var(--ease); }
+  .person-txt{ display:block; padding:18px; }
+  .person:hover{ transform:translateY(-3px); border-color:rgba(255,255,255,.18); }
+  .person:hover .person-ph img{ transform:scale(1.04); }
+  .person:active{ transform:scale(.985); }
+  .person:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+  @media (max-width:480px){ .person-txt{ padding:13px; } .cs-stat{ font-size:22px; } .cs-stats{ gap:10px; } }
+
   /* ---------- COACHING ---------- */
   .check-list li{ display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--hair); font-size:15px; line-height:1.45; color:var(--ink); }
   .check-list li:first-child{ border-top:0; }
@@ -443,6 +490,7 @@
     </a>
     <div class="hidden md:flex items-center gap-7">
       <a href="#services" class="nav-link">Done for you</a>
+      <a href="#results" class="nav-link">Results</a>
       <a href="studio.html" class="nav-link">Studio</a>
       <a href="#coaching" class="nav-link">Coaching</a>
       <a href="#work" class="nav-link">Work</a>
@@ -459,6 +507,7 @@
   <div id="mobileMenu" class="md:hidden hidden mob-menu">
     <div class="wrap py-3 flex flex-col">
       <a href="#services" class="mob-link">Done for you</a>
+      <a href="#results" class="mob-link">Client results</a>
       <a href="studio.html" class="mob-link">Studio hire</a>
       <a href="#coaching" class="mob-link">Coaching</a>
       <a href="#work" class="mob-link">Our work</a>
@@ -585,6 +634,107 @@
     <div class="mt-8 flex flex-wrap items-center gap-3 reveal">
       <a href="#contact" data-book data-interest="Done-for-you content" class="btn btn-primary">Book a discovery call <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#work" class="btn btn-ghost"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>See our work</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENT RESULTS ============ -->
+<section id="results" class="pt-20 md:pt-28">
+  <div class="wrap">
+    <div class="measure reveal">
+      <div class="eyebrow">Client results</div>
+      <h2 class="t-large mt-2">Advisors who became the name <span class="soft">clients come looking for.</span></h2>
+      <p class="body mt-3 max-w-[58ch]">A few of the financial advisors and agency leaders whose brands we build. We draw out what makes each of them different and turn it into content that sounds like them. Every result here is organic.</p>
+    </div>
+  </div>
+
+  <div class="tb mt-8 reveal" aria-label="Some of the advisors we work with">
+    <ul class="tb-track"><li class="tb-item"><img src="assets/clients/melissa-face.jpg" alt="" loading="lazy" /><span><b>Melissa Ho</b><span>2x COT, 4x Centurion</span></span></li><li class="tb-item"><img src="assets/clients/benson-face.jpg" alt="" loading="lazy" /><span><b>Benson Ng</b><span>COT</span></span></li><li class="tb-item"><img src="assets/clients/wilfred-face.jpg" alt="" loading="lazy" /><span><b>Wilfred Wong</b><span>4x TOT, CEO of AWM Group</span></span></li><li class="tb-item"><img src="assets/clients/tommy-khoe.jpg" alt="" loading="lazy" /><span><b>Tommy Khoe</b><span>3x COT, Wealth Architects</span></span></li><li class="tb-item"><img src="assets/clients/wilson-lee.jpg" alt="" loading="lazy" /><span><b>Wilson Lee</b><span>COT and TOT agency leader</span></span></li><li class="tb-item"><img src="assets/clients/bryan-ching.jpg" alt="" loading="lazy" /><span><b>Bryan Ching</b><span>COT financial advisor</span></span></li><li class="tb-item"><img src="assets/clients/joanne-lai.jpg" alt="" loading="lazy" /><span><b>Joanne Lai</b><span>10x TOT financial advisor</span></span></li><li class="tb-item" aria-hidden="true"><img src="assets/clients/melissa-face.jpg" alt="" loading="lazy" /><span><b>Melissa Ho</b><span>2x COT, 4x Centurion</span></span></li><li class="tb-item" aria-hidden="true"><img src="assets/clients/benson-face.jpg" alt="" loading="lazy" /><span><b>Benson Ng</b><span>COT</span></span></li><li class="tb-item" aria-hidden="true"><img src="assets/clients/wilfred-face.jpg" alt="" loading="lazy" /><span><b>Wilfred Wong</b><span>4x TOT, CEO of AWM Group</span></span></li><li class="tb-item" aria-hidden="true"><img src="assets/clients/tommy-khoe.jpg" alt="" loading="lazy" /><span><b>Tommy Khoe</b><span>3x COT, Wealth Architects</span></span></li><li class="tb-item" aria-hidden="true"><img src="assets/clients/wilson-lee.jpg" alt="" loading="lazy" /><span><b>Wilson Lee</b><span>COT and TOT agency leader</span></span></li><li class="tb-item" aria-hidden="true"><img src="assets/clients/bryan-ching.jpg" alt="" loading="lazy" /><span><b>Bryan Ching</b><span>COT financial advisor</span></span></li><li class="tb-item" aria-hidden="true"><img src="assets/clients/joanne-lai.jpg" alt="" loading="lazy" /><span><b>Joanne Lai</b><span>10x TOT financial advisor</span></span></li></ul>
+  </div>
+
+  <div class="wrap">
+    <div class="grid gap-4 mt-8">
+      <article class="card cs-card reveal">
+        <div class="cs-body">
+          <div class="cs-who">
+            <img class="cs-face" src="assets/clients/melissa-face.jpg" alt="Melissa Ho" width="52" height="52" loading="lazy" />
+            <div class="min-w-0">
+              <div class="cs-name">Melissa Ho</div>
+              <div class="hint">2x COT, 4x Centurion · <a class="lnk" href="https://www.instagram.com/wholesomel/" target="_blank" rel="noopener">@wholesomel</a></div>
+            </div>
+          </div>
+          <div class="cs-metric grad">1,315 saves</div>
+          <div class="cs-label">On two videos, 100% organic</div>
+          <div class="cs-rule" aria-hidden="true"></div>
+          <p class="cs-story">Melissa wanted to grow online in a way that felt true to her, never salesy. She's passionate about breaking the industry's stigma, so her videos debunk common misconceptions alongside personal stories. Now her content does the introducing: people reach out to chat, learn about the industry and explore working with her.</p>
+          <div class="cs-stats"><div><div class="cs-stat">274K+</div><div class="hint mt-1">Views across the two videos</div></div><div><div class="cs-stat">211</div><div class="hint mt-1">Reposts</div></div><div><div class="cs-stat">6</div><div class="hint mt-1">Short-form videos a month</div></div></div>
+          <p class="hint mt-5"><span class="text-[var(--ink)] font-semibold">What we do:</span> strategy, ideas, scripts, filming and editing for 6 short-form videos a month.</p>
+        </div>
+        <div class="cs-reels"><a class="cs-reel" href="https://www.instagram.com/reel/DddXya1zKxG/" target="_blank" rel="noopener" aria-label="Watch Melissa&#39;s reel on Instagram: 188K views · 771 saves"><span class="cs-thumb"><img src="assets/clients/melissa-reel1.jpg" loading="lazy" alt="" /><span class="cs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="cs-cap">188K views · 771 saves</span></a><a class="cs-reel" href="https://www.instagram.com/reel/DbS6aqapdHf/" target="_blank" rel="noopener" aria-label="Watch Melissa&#39;s reel on Instagram: 86.4K views · 544 saves"><span class="cs-thumb"><img src="assets/clients/melissa-reel2.jpg" loading="lazy" alt="" /><span class="cs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="cs-cap">86.4K views · 544 saves</span></a></div>
+      </article>
+      <article class="card cs-card reveal">
+        <div class="cs-body">
+          <div class="cs-who">
+            <img class="cs-face" src="assets/clients/benson-face.jpg" alt="Benson Ng" width="52" height="52" loading="lazy" />
+            <div class="min-w-0">
+              <div class="cs-name">Benson Ng</div>
+              <div class="hint">COT · <a class="lnk" href="https://www.instagram.com/bensonngck/" target="_blank" rel="noopener">@bensonngck</a></div>
+            </div>
+          </div>
+          <div class="cs-metric grad">61%</div>
+          <div class="cs-label">Of his followers are now aged 35 to 44, the families he serves</div>
+          <div class="cs-rule" aria-hidden="true"></div>
+          <p class="cs-story">Benson was posting about once a month, with no clear direction or audience. In June we found his niche and built his brand around real stories from his life as a father and a son. Now he shows up several times a week, his whole page speaks to the clients he wants, and he spends his time running his practice.</p>
+          <div class="cs-stats"><div><div class="cs-stat">75</div><div class="hint mt-1">Reels since June, up from 12 the year before</div></div><div><div class="cs-stat">6x</div><div class="hint mt-1">More views on his reels than the 12 months before</div></div><div><div class="cs-stat">+71%</div><div class="hint mt-1">Accounts reached, July to October</div></div></div>
+          <p class="hint mt-5"><span class="text-[var(--ink)] font-semibold">What we do:</span> full social media management. 12 pieces a month, short-form videos and story-led carousels, end to end.</p>
+        </div>
+        <div class="cs-reels"><a class="cs-reel" href="https://www.instagram.com/reel/DeWcmWDMFqp/" target="_blank" rel="noopener" aria-label="Watch Benson&#39;s reel on Instagram: 5 things we wish we knew before baby #1"><span class="cs-thumb"><img src="assets/clients/benson-reel1.jpg" loading="lazy" alt="" /><span class="cs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="cs-cap">5 things we wish we knew before baby #1</span></a><a class="cs-reel" href="https://www.instagram.com/reel/DeEprYtMOiC/" target="_blank" rel="noopener" aria-label="Watch Benson&#39;s reel on Instagram: His second most-watched reel"><span class="cs-thumb"><img src="assets/clients/benson-reel2.jpg" loading="lazy" alt="" /><span class="cs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="cs-cap">His second most-watched reel</span></a></div>
+      </article>
+      <article class="card cs-card reveal">
+        <div class="cs-body">
+          <div class="cs-who">
+            <img class="cs-face" src="assets/clients/wilfred-face.jpg" alt="Wilfred Wong" width="52" height="52" loading="lazy" />
+            <div class="min-w-0">
+              <div class="cs-name">Wilfred Wong</div>
+              <div class="hint">4x TOT, CEO of AWM Group · <a class="lnk" href="https://www.instagram.com/wheelfret/" target="_blank" rel="noopener">@wheelfret</a></div>
+            </div>
+          </div>
+          <div class="cs-metric grad">20 pieces</div>
+          <div class="cs-label">A month, from just two shoot days</div>
+          <div class="cs-rule" aria-hidden="true"></div>
+          <p class="cs-story">Wilfred is one of the most senior leaders in Singapore's advisory industry, and he wanted to raise the bar for all of it. That meant rebranding himself completely and showing up every day. So we built it with him: one new look across every film, title and post.</p>
+          <div class="cs-stats"><div><div class="cs-stat">91</div><div class="hint mt-1">MDRT qualifiers in AWM Group, which he leads</div></div><div><div class="cs-stat">14</div><div class="hint mt-1">COT qualifiers</div></div><div><div class="cs-stat">2</div><div class="hint mt-1">TOT qualifiers</div></div></div>
+          <p class="hint mt-5"><span class="text-[var(--ink)] font-semibold">What we do:</span> full social media management. 16 short-form videos and 4 carousels a month, from two shoot days.</p>
+        </div>
+        <div class="cs-reels"><a class="cs-reel" href="https://www.instagram.com/reel/DfUs48pzpPR/" target="_blank" rel="noopener" aria-label="Watch Wilfred&#39;s reel on Instagram: More appointments won't fix this"><span class="cs-thumb"><img src="assets/clients/wilfred-reel1.jpg" loading="lazy" alt="" /><span class="cs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="cs-cap">More appointments won't fix this</span></a><a class="cs-reel" href="https://www.instagram.com/reel/DftXvnnTPx0/" target="_blank" rel="noopener" aria-label="Watch Wilfred&#39;s reel on Instagram: Money mindset, in his own words"><span class="cs-thumb"><img src="assets/clients/wilfred-reel2.jpg" loading="lazy" alt="" /><span class="cs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="cs-cap">Money mindset, in his own words</span></a></div>
+      </article>
+    </div>
+
+    <div class="mt-14 reveal">
+      <h3 class="t-section">More advisors we film. <span class="soft">No two pages look alike, because no two advisors are.</span></h3>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+      <a class="card person reveal" href="https://www.instagram.com/tommykhoe/" target="_blank" rel="noopener">
+        <span class="person-ph"><img src="assets/clients/tommy-khoe.jpg" alt="Tommy Khoe" loading="lazy" /></span>
+        <span class="person-txt"><span class="t-card block">Tommy Khoe</span><span class="body block mt-1">3x COT, Wealth Architects</span><span class="hint block mt-2">Monthly videos for Tommy and his team.</span><span class="lnk inline-block mt-2 text-[13px] font-semibold">@tommykhoe ↗</span></span>
+      </a>
+      <a class="card person reveal" href="https://www.instagram.com/growwithwilson/" target="_blank" rel="noopener">
+        <span class="person-ph"><img src="assets/clients/wilson-lee.jpg" alt="Wilson Lee" loading="lazy" /></span>
+        <span class="person-txt"><span class="t-card block">Wilson Lee</span><span class="body block mt-1">COT and TOT agency leader, 100% referral business</span><span class="hint block mt-2">His full content engine: launch campaigns for his events, social media and videos.</span><span class="lnk inline-block mt-2 text-[13px] font-semibold">@growwithwilson ↗</span></span>
+      </a>
+      <a class="card person reveal" href="https://www.instagram.com/bryanwyching/" target="_blank" rel="noopener">
+        <span class="person-ph"><img src="assets/clients/bryan-ching.jpg" alt="Bryan Ching" loading="lazy" /></span>
+        <span class="person-txt"><span class="t-card block">Bryan Ching</span><span class="body block mt-1">COT financial advisor</span><span class="hint block mt-2">Monthly short-form videos and carousels.</span><span class="lnk inline-block mt-2 text-[13px] font-semibold">@bryanwyching ↗</span></span>
+      </a>
+      <a class="card person reveal" href="https://www.instagram.com/favorjo/" target="_blank" rel="noopener">
+        <span class="person-ph"><img src="assets/clients/joanne-lai.jpg" alt="Joanne Lai" loading="lazy" /></span>
+        <span class="person-txt"><span class="t-card block">Joanne Lai</span><span class="body block mt-1">10x TOT financial advisor</span><span class="hint block mt-2">A brand built from scratch. She started with no social media presence.</span><span class="lnk inline-block mt-2 text-[13px] font-semibold">@favorjo ↗</span></span>
+      </a>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 reveal">
+      <a href="#contact" data-book data-interest="Done-for-you content" class="btn btn-primary">Book a discovery call <span class="arrow" aria-hidden="true">→</span></a>
+      <span class="hint">Building advisor brands since 2022. Trusted by COT and TOT agency leaders.</span>
     </div>
   </div>
 </section>
@@ -762,7 +912,7 @@
     <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 reveal d1">
       <div class="card card-pad">
         <h3 class="eyebrow mb-3">Who they are</h3>
-        <ul><li class="list-row">Senior, respected experts in their field</li><li class="list-row">Financial advisers &amp; FA team leaders</li>
+        <ul><li class="list-row">Senior, respected experts in their field</li><li class="list-row">Financial advisors &amp; FA team leaders</li>
           <li class="list-row">Property agency leaders &amp; consultants</li><li class="list-row">Coaches, consultants &amp; founders</li>
           <li class="list-row">Healthcare &amp; professional-services leaders</li></ul>
       </div>
@@ -810,7 +960,7 @@
     <div class="md:col-span-3">
       <div class="eyebrow mb-3">Explore</div>
       <ul class="space-y-2 text-[15px]">
-        <li><a href="#services" class="nav-link">Done for you</a></li><li><a href="studio.html" class="nav-link">Studio hire</a></li>
+        <li><a href="#services" class="nav-link">Done for you</a></li><li><a href="#results" class="nav-link">Client results</a></li><li><a href="studio.html" class="nav-link">Studio hire</a></li>
         <li><a href="#coaching" class="nav-link">Coaching</a></li><li><a href="#work" class="nav-link">Our work</a></li><li><a href="#about" class="nav-link">About</a></li>
       </ul>
     </div>
