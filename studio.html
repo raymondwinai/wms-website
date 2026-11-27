@@ -332,6 +332,11 @@
          border-top:.5px solid var(--hair); transform:translateY(110%); transition:transform .5s var(--ease); }
   .mbar.show{ transform:none; }
 
+  /* ---------- HERO PRICE ---------- */
+  .hero-price{ display:inline-flex; align-items:baseline; justify-content:center; gap:10px; }
+  .hp-from, .hp-unit{ font-family:var(--display); font-size:clamp(18px,2vw,22px); font-weight:500; color:var(--mute); letter-spacing:-.01em; }
+  .hp-fig{ font-family:var(--display); font-size:clamp(56px,8vw,88px); font-weight:500; letter-spacing:-.04em; line-height:1; font-variant-numeric:lining-nums tabular-nums; }
+
   /* ---------- PHONE SECTION TABS (second row of the sticky header) ---------- */
   .tabs{ border-top:.5px solid var(--hair); }
   .tabs-row{ display:flex; gap:6px; overflow-x:auto; padding:8px 20px; scroll-snap-type:x proximity; scroll-padding-inline:20px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
@@ -504,11 +509,16 @@
       You bring the conversation. Our crew runs the cameras, sound and lighting on every session.
       Editing, clips and ads are extra, whenever you want them.
     </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3 reveal d3">
+    <div class="hero-price mt-7 reveal d3">
+      <span class="hp-from">From</span>
+      <span class="hp-fig grad">$250</span>
+      <span class="hp-unit">an hour</span>
+    </div>
+    <p class="hint mt-2 reveal d3">No GST · Free reschedule up to 48 hours before</p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3 reveal d3">
       <a href="#book" class="btn btn-primary">Book a session <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#sets" class="btn btn-ghost">See the sets and rates</a>
     </div>
-    <p class="hint mt-4 reveal d3">From $250 an hour · No GST · Free reschedule up to 48 hours before</p>
     <p class="hint mt-1.5 reveal d3">Want to look around first? <a href="https://wa.me/6582644989?text=Hi%20WMS%2C%20I%27d%20like%20to%20see%20the%20studio%20before%20booking." target="_blank" rel="noopener" class="lnk">WhatsApp us to arrange a visit</a></p>
     <div class="hero-stats mt-14 md:mt-20 reveal d3">
       <div><div class="t-figure">3</div><div class="hint mt-1.5">Dressed sets</div></div>
