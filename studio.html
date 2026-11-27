@@ -332,6 +332,61 @@
          border-top:.5px solid var(--hair); transform:translateY(110%); transition:transform .5s var(--ease); }
   .mbar.show{ transform:none; }
 
+  /* ---------- PHONE SECTION TABS (second row of the sticky header) ---------- */
+  .tabs{ border-top:.5px solid var(--hair); }
+  .tabs-row{ display:flex; gap:6px; overflow-x:auto; padding:8px 20px; scroll-snap-type:x proximity; scroll-padding-inline:20px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(to right, #000 85%, transparent); -webkit-mask-image:linear-gradient(to right, #000 85%, transparent); }
+  .tabs-row::-webkit-scrollbar{ display:none; }
+  .tab{ flex:none; scroll-snap-align:start; display:inline-flex; align-items:center; min-height:34px; padding:0 14px; border-radius:980px;
+    font-size:14px; font-weight:600; color:var(--mute); background:rgba(255,255,255,.06); border:1px solid transparent;
+    transition:background-color .2s ease, color .2s ease, transform .12s ease; }
+  .tab:hover{ color:var(--ink); }
+  .tab:active{ transform:scale(.95); }
+  .tab:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  .tab.on{ background:var(--accent-soft); color:var(--accent-ink); border-color:rgba(224,145,58,.35); }
+  .tab-out{ background:transparent; border-color:var(--hair); }
+  .nav-link.on{ color:var(--ink); }
+  @media (max-width:767px){ section{ scroll-margin-top:112px; } }
+
+  /* ---------- SET GALLERIES: swipe on phones, arrows on desktop, tap for full screen ---------- */
+  .gal{ position:relative; aspect-ratio:3/2; background:var(--fill); overflow:hidden; }
+  .gal-track{ display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .gal-track::-webkit-scrollbar{ display:none; }
+  .gal-slide{ position:relative; flex:0 0 100%; height:100%; scroll-snap-align:start; padding:0; border:0; background:none; cursor:zoom-in; }
+  .gal-slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .gal-slide:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:-4px; }
+  .gal-cap{ position:absolute; left:12px; bottom:12px; padding:4px 9px; border-radius:980px; font-size:11.5px; font-weight:600; color:#fff;
+    background:rgba(10,10,10,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .gal-count{ position:absolute; top:12px; right:12px; z-index:2; padding:4px 9px; border-radius:980px; font-size:11.5px; font-weight:600; color:#fff;
+    background:rgba(10,10,10,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); pointer-events:none; }
+  .gal-dots{ position:absolute; right:14px; bottom:19px; z-index:2; display:flex; gap:6px; pointer-events:none; }
+  .gal-dots span{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.45); transition:transform .25s ease, background-color .25s ease; }
+  .gal-dots span.on{ background:#fff; transform:scale(1.25); }
+  .gal-btn{ position:absolute; top:50%; z-index:3; width:36px; height:36px; margin-top:-18px; border-radius:50%; display:grid; place-items:center;
+    font-size:18px; color:#fff; background:rgba(10,10,10,.55); border:1px solid rgba(255,255,255,.18); cursor:pointer;
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); opacity:0; transition:opacity .25s ease, transform .12s ease, background-color .2s ease; }
+  .gal-btn.prev{ left:10px; } .gal-btn.next{ right:10px; }
+  .gal:hover .gal-btn, .gal-btn:focus-visible{ opacity:1; }
+  .gal-btn:hover{ background:rgba(10,10,10,.8); }
+  .gal-btn:active{ transform:scale(.92); }
+  .gal-btn:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  .gal-btn[disabled]{ opacity:0 !important; pointer-events:none; }
+  @media (hover:none){ .gal-btn{ display:none; } }
+  .pano-btn{ display:inline-flex; align-items:center; gap:7px; }
+  .pano-btn svg{ width:16px; height:16px; }
+
+  /* full-screen photo / 360° viewer */
+  .pbox{ position:fixed; inset:0; z-index:130; display:none; background:rgba(5,5,5,.97); }
+  .pbox.open{ display:flex; flex-direction:column; }
+  .pbox-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px calc(14px) 20px; color:#f5f5f7; }
+  .pbox-stage{ position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px 20px; }
+  .pbox-stage img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:12px; }
+  .pbox-pano{ width:100%; height:100%; border-radius:12px; overflow:hidden; }
+  .pbox .vbox-x{ position:static; flex:none; }
+  .pbox .gal-btn{ opacity:1; width:44px; height:44px; margin-top:-22px; }
+  .pbox .gal-btn.prev{ left:16px; } .pbox .gal-btn.next{ right:16px; }
+  @media (hover:none){ .pbox .gal-btn{ display:grid; } }
+
   /* ---------- LIGHTBOX ---------- */
   .vbox{ position:fixed; inset:0; z-index:120; display:none; }
   .vbox.open{ display:block; }
@@ -415,13 +470,25 @@
       <span class="hidden sm:inline text-[14px] font-semibold text-mute border-l border-[var(--hair)] pl-3">Studio</span>
     </a>
     <div class="hidden md:flex items-center gap-7">
-      <a href="#sets" class="nav-link">Sets</a>
-      <a href="#difference" class="nav-link">The difference</a>
-      <a href="#rates" class="nav-link">Rates</a>
-      <a href="#terms" class="nav-link">Terms</a>
-      <a href="#visit" class="nav-link">Visit</a>
+      <a href="#sets" class="nav-link" data-tab="sets">Sets</a>
+      <a href="#rates" class="nav-link" data-tab="rates">Rates</a>
+      <a href="#included" class="nav-link" data-tab="included">What's included</a>
+      <a href="#terms" class="nav-link" data-tab="terms">Terms</a>
+      <a href="#visit" class="nav-link" data-tab="visit">Visit</a>
     </div>
     <a href="#book" class="btn btn-primary btn-sm">Book</a>
+  </nav>
+  <!-- Phones: the page's sections as a swipeable row of tabs -->
+  <nav class="tabs md:hidden" aria-label="Studio page sections">
+    <div class="tabs-row">
+      <a href="#sets" class="tab" data-tab="sets">Sets</a>
+      <a href="#rates" class="tab" data-tab="rates">Rates</a>
+      <a href="#book" class="tab" data-tab="book">Book</a>
+      <a href="#included" class="tab" data-tab="included">Included</a>
+      <a href="#terms" class="tab" data-tab="terms">Terms</a>
+      <a href="#visit" class="tab" data-tab="visit">Visit</a>
+      <a href="index.html" class="tab tab-out">WMS home</a>
+    </div>
   </nav>
 </header>
 
@@ -439,59 +506,15 @@
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3 reveal d3">
       <a href="#book" class="btn btn-primary">Book a session <span class="arrow" aria-hidden="true">→</span></a>
-      <a href="https://wa.me/6582644989?text=Hi%20WMS%2C%20I%27d%20like%20to%20see%20the%20studio%20before%20booking." target="_blank" rel="noopener" class="btn btn-ghost"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>See the studio first</a>
+      <a href="#sets" class="btn btn-ghost">See the sets and rates</a>
     </div>
     <p class="hint mt-4 reveal d3">From $250 an hour · No GST · Free reschedule up to 48 hours before</p>
+    <p class="hint mt-1.5 reveal d3">Want to look around first? <a href="https://wa.me/6582644989?text=Hi%20WMS%2C%20I%27d%20like%20to%20see%20the%20studio%20before%20booking." target="_blank" rel="noopener" class="lnk">WhatsApp us to arrange a visit</a></p>
     <div class="hero-stats mt-14 md:mt-20 reveal d3">
       <div><div class="t-figure">3</div><div class="hint mt-1.5">Dressed sets</div></div>
       <div><div class="t-figure">3</div><div class="hint mt-1.5">Cameras, switched live</div></div>
       <div><div class="t-figure">1</div><div class="hint mt-1.5">Engineer, every session</div></div>
       <div><div class="t-figure">24h</div><div class="hint mt-1.5">To your raw footage</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ AT A GLANCE ============ -->
-<section class="pt-16 md:pt-20">
-  <div class="wrap">
-    <div class="card card-pad md:!p-8 reveal">
-      <div class="eyebrow">WMS Studio at a glance</div>
-      <h2 class="t-section mt-2">A podcast studio, crew and growth team in Kallang.</h2>
-      <dl class="glance mt-6">
-        <div><dt>Location</dt><dd>Kallang, Singapore, near Mattar MRT</dd></div>
-        <div><dt>Sessions</dt><dd>1 to 4 hours. Mon to Fri 11am to 8pm, Sat 11am to 5pm</dd></div>
-        <div><dt>Production</dt><dd>Three cameras switched live, broadcast audio</dd></div>
-        <div><dt>Options</dt><dd>Filming only. Add editing, clips or ads at extra cost</dd></div>
-        <div><dt>Best for</dt><dd>Founders, advisers, lawyers and coaches</dd></div>
-        <div><dt>Price</dt><dd>Filming from $250 an hour, editing from $270. No GST</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- ============ REEL ============ -->
-<section id="reel" class="pt-20 md:pt-28">
-  <div class="wrap grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-    <div class="lg:col-span-5 reveal">
-      <div class="eyebrow">Inside the studio</div>
-      <h2 class="t-large mt-2">One minute.<br /><span class="soft">The whole pipeline.</span></h2>
-      <p class="body mt-4 max-w-[44ch]">
-        From the room to the recording, the episode, the thumbnails and the clips. This is what a session at
-        WMS turns into.
-      </p>
-      <ol class="mt-6 flex flex-wrap gap-2" aria-label="Reel chapters">
-        <li class="tag">The Studio</li><li class="tag">The Production</li><li class="tag">The Episode</li>
-        <li class="tag">The Thumbnails</li><li class="tag">The Snippets</li>
-      </ol>
-    </div>
-    <div class="lg:col-span-7 reveal d1">
-      <button type="button" class="reel w-full text-left" data-video="REEL" data-title="Inside WMS Studio" data-cat="Studio reel · 1:06" aria-label="Play the WMS Studio reel">
-        <div class="media aspect-video">
-          <img src="assets/studio/reel-poster.jpg" alt="A recording session in progress at WMS Studio" />
-          <span class="play play-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="dur">1:06</span>
-        </div>
-      </button>
     </div>
   </div>
 </section>
@@ -507,119 +530,50 @@
 
     <div class="grid md:grid-cols-3 gap-4 mt-8">
       <article class="card set-card reveal">
-        <div class="ph relative"><img src="assets/studio/set-a.jpg" loading="lazy" alt="Set A: white library shelving with two black leather armchairs and microphones" /><span class="set-badge">Set A</span></div>
+        <div class="gal" data-gal="The Library">
+          <div class="gal-track"><button type="button" class="gal-slide" aria-label="View larger: The Library, the set"><img src="assets/studio/set-a.jpg" loading="lazy" alt="Set A: white library shelving with two black leather armchairs and microphones" /><span class="gal-cap">The set</span></button><button type="button" class="gal-slide" aria-label="View larger: The Library, during a session"><img src="assets/studio/bts-shoot.jpg" loading="lazy" alt="A two-person interview being filmed on the Library set" /><span class="gal-cap">During a session</span></button><button type="button" class="gal-slide" aria-label="View larger: The Library, on camera"><img src="assets/studio/set-a-camera.jpg" loading="lazy" alt="Camera angles from podcasts recorded on the Library set" /><span class="gal-cap">On camera</span></button></div>
+          <span class="set-badge">Set A</span><span class="gal-count" aria-hidden="true"></span><div class="gal-dots" aria-hidden="true"></div>
+          <button type="button" class="gal-btn prev" aria-label="Previous photo of The Library">‹</button><button type="button" class="gal-btn next" aria-label="Next photo of The Library">›</button>
+        </div>
         <div class="card-pad flex flex-col flex-1">
           <div class="mood">Warm · Classic · Conversational</div>
           <h3 class="t-section mt-1.5">The Library</h3>
           <p class="body mt-2">Warm shelving and greenery. Our most-used look for interviews and two-person conversations.</p>
           <div class="hint mt-4 font-semibold">Best for</div>
           <div class="flex flex-wrap gap-1.5 mt-2 flex-1 content-start"><span class="tag">Interviews</span><span class="tag">Two-handers</span><span class="tag">Talk shows</span></div>
-          <button type="button" class="btn btn-primary btn-sm mt-6 self-start" data-pick-set="The Library">Book this set <span class="arrow" aria-hidden="true">→</span></button>
+          <div class="mt-6 flex flex-wrap gap-2"><button type="button" class="btn btn-primary btn-sm" data-pick-set="The Library">Book this set <span class="arrow" aria-hidden="true">→</span></button><button type="button" class="btn btn-quiet btn-sm pano-btn" data-pano-for="The Library" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.5"/><path d="M12 3v2M12 19v2"/></svg>Look around in 360°</button></div>
         </div>
       </article>
       <article class="card set-card reveal d1">
-        <div class="ph relative"><img src="assets/studio/set-b.jpg" loading="lazy" alt="Set B: a cream boucle armchair beside an arched mirror and tall plants" /><span class="set-badge">Set B</span></div>
+        <div class="gal" data-gal="The Lounge">
+          <div class="gal-track"><button type="button" class="gal-slide" aria-label="View larger: The Lounge, the set"><img src="assets/studio/set-b.jpg" loading="lazy" alt="Set B: a cream boucle armchair beside an arched mirror and tall plants" /><span class="gal-cap">The set</span></button><button type="button" class="gal-slide" aria-label="View larger: The Lounge, on camera"><img src="assets/studio/set-b-camera.jpg" loading="lazy" alt="Camera angles from podcasts recorded on the Lounge set" /><span class="gal-cap">On camera</span></button></div>
+          <span class="set-badge">Set B</span><span class="gal-count" aria-hidden="true"></span><div class="gal-dots" aria-hidden="true"></div>
+          <button type="button" class="gal-btn prev" aria-label="Previous photo of The Lounge">‹</button><button type="button" class="gal-btn next" aria-label="Next photo of The Lounge">›</button>
+        </div>
         <div class="card-pad flex flex-col flex-1">
           <div class="mood">Soft · Bright · Minimal</div>
           <h3 class="t-section mt-1.5">The Lounge</h3>
           <p class="body mt-2">Soft, bright and minimal. Reads beautifully for lifestyle, wellness and founder storytelling.</p>
           <div class="hint mt-4 font-semibold">Best for</div>
           <div class="flex flex-wrap gap-1.5 mt-2 flex-1 content-start"><span class="tag">Founder stories</span><span class="tag">Wellness</span><span class="tag">Lifestyle</span></div>
-          <button type="button" class="btn btn-primary btn-sm mt-6 self-start" data-pick-set="The Lounge">Book this set <span class="arrow" aria-hidden="true">→</span></button>
+          <div class="mt-6 flex flex-wrap gap-2"><button type="button" class="btn btn-primary btn-sm" data-pick-set="The Lounge">Book this set <span class="arrow" aria-hidden="true">→</span></button><button type="button" class="btn btn-quiet btn-sm pano-btn" data-pano-for="The Lounge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.5"/><path d="M12 3v2M12 19v2"/></svg>Look around in 360°</button></div>
         </div>
       </article>
       <article class="card set-card reveal d2">
-        <div class="ph relative"><img src="assets/studio/set-c.jpg" loading="lazy" alt="Set C: a guest on a leather chesterfield against dark wood panelling, with a podcast microphone" /><span class="set-badge">Set C</span></div>
+        <div class="gal" data-gal="The Den">
+          <div class="gal-track"><button type="button" class="gal-slide" aria-label="View larger: The Den, the set"><img src="assets/studio/set-c.jpg" loading="lazy" alt="Set C: a guest on a leather chesterfield against dark wood panelling, with a podcast microphone" /><span class="gal-cap">The set</span></button><button type="button" class="gal-slide" aria-label="View larger: The Den, on camera"><img src="assets/studio/set-c-camera.jpg" loading="lazy" alt="Camera angles from solo videos recorded on the Den set" /><span class="gal-cap">On camera</span></button></div>
+          <span class="set-badge">Set C</span><span class="gal-count" aria-hidden="true"></span><div class="gal-dots" aria-hidden="true"></div>
+          <button type="button" class="gal-btn prev" aria-label="Previous photo of The Den">‹</button><button type="button" class="gal-btn next" aria-label="Next photo of The Den">›</button>
+        </div>
         <div class="card-pad flex flex-col flex-1">
           <div class="mood">Dark · Moody · Cinematic</div>
           <h3 class="t-section mt-1.5">The Den</h3>
           <p class="body mt-2">Low-key light against dark wood. Built for solo pieces to camera, ads and late-night energy.</p>
           <div class="hint mt-4 font-semibold">Best for</div>
           <div class="flex flex-wrap gap-1.5 mt-2 flex-1 content-start"><span class="tag">Solo to camera</span><span class="tag">Ads</span><span class="tag">Courses</span></div>
-          <button type="button" class="btn btn-primary btn-sm mt-6 self-start" data-pick-set="The Den">Book this set <span class="arrow" aria-hidden="true">→</span></button>
+          <div class="mt-6 flex flex-wrap gap-2"><button type="button" class="btn btn-primary btn-sm" data-pick-set="The Den">Book this set <span class="arrow" aria-hidden="true">→</span></button><button type="button" class="btn btn-quiet btn-sm pano-btn" data-pano-for="The Den" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.5"/><path d="M12 3v2M12 19v2"/></svg>Look around in 360°</button></div>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ INCLUDED ============ -->
-<section class="pt-20 md:pt-28">
-  <div class="wrap">
-    <div class="measure reveal">
-      <div class="eyebrow">In every session</div>
-      <h2 class="t-large mt-2">You're not booking a room. <span class="soft">You're hiring a crew.</span></h2>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-      <div class="card card-pad reveal"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.9-3.6 3.5-5.4 6.5-5.4s5.6 1.8 6.5 5.4"/></svg></span><h3 class="t-card mt-5">An engineer, the whole time</h3><p class="body mt-1.5">Cameras, audio and lighting, adjusted as you go. You only think about the conversation.</p></div>
-      <div class="card card-pad reveal d1"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><h3 class="t-card mt-5">Three cameras, switched live</h3><p class="body mt-1.5">Multi-angle coverage switched live, plus every raw angle. Editing is priced separately.</p></div>
-      <div class="card card-pad reveal d2"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><h3 class="t-card mt-5">Broadcast microphones</h3><p class="body mt-1.5">Shure broadcast mics, with a clean track for every voice in the room.</p></div>
-      <div class="card card-pad reveal"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg></span><h3 class="t-card mt-5">Lighting, already set</h3><p class="body mt-1.5">Every set is lit for camera before you walk in. No fiddling, no waiting.</p></div>
-      <div class="card card-pad reveal d1"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3 class="t-card mt-5">Raw footage in 24 hours</h3><p class="body mt-1.5">Every angle and every track, delivered within a day of your session.</p></div>
-      <div class="card card-pad reveal d2"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 19.5V10l5.5-5 5.5 5v9.5"/><path d="M10 19.5v-5h4v5"/></svg></span><h3 class="t-card mt-5">A set that's yours</h3><p class="body mt-1.5">Bring props or branding and we'll style the set around your show.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS ============ -->
-<section class="pt-20 md:pt-28">
-  <div class="wrap">
-    <div class="measure reveal">
-      <div class="eyebrow">How it works</div>
-      <h2 class="t-large mt-2">Book, record, get your footage. <span class="soft">Editing if you want it.</span></h2>
-    </div>
-    <div class="grid md:grid-cols-3 gap-4 mt-8">
-      <div class="card card-pad md:!p-7 step-card reveal"><div class="eyebrow">Step one</div><span class="step-no" aria-hidden="true">01</span><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
-        <h3 class="t-section mt-5">Book</h3><p class="body mt-2">Pick your length, set and time, then pay by PayNow or card. Clear rates, no surprises.</p>
-        <div class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Takes about two minutes</div></div>
-      <div class="card card-pad md:!p-7 step-card reveal d1"><div class="eyebrow">Step two</div><span class="step-no" aria-hidden="true">02</span><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
-        <h3 class="t-section mt-5">Record</h3><p class="body mt-2">Walk in, sit down and talk. Your engineer runs the cameras, sound and lighting.</p>
-        <div class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Engineer on every session</div></div>
-      <div class="card card-pad md:!p-7 step-card reveal d2"><div class="eyebrow">Step three</div><span class="step-no" aria-hidden="true">03</span><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></span>
-        <h3 class="t-section mt-5">Get your footage</h3><p class="body mt-2">Raw footage within 24 hours. Want it edited? Add an episode edit or clips, priced separately.</p>
-        <div class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Raw files the next day</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE DIFFERENCE ============ -->
-<section id="difference" class="pt-20 md:pt-28">
-  <div class="wrap grid lg:grid-cols-12 gap-8 lg:gap-12">
-    <div class="lg:col-span-5 reveal">
-      <div class="eyebrow">The difference</div>
-      <h2 class="t-large mt-2">The recording is where we start.</h2>
-      <p class="body mt-4 max-w-[46ch]">
-        Most studios hand over raw files and wish you luck. We're a content studio first. The team that records
-        your episode can edit it, package it, cut it into clips and run ads behind the ones that work, then report
-        back on leads and revenue.
-      </p>
-      <div class="media aspect-[4/3] mt-8 hidden lg:block">
-        <img src="assets/studio/bts-shoot.jpg" loading="lazy" alt="A two-person interview being filmed on the Library set" />
-      </div>
-    </div>
-
-    <div class="lg:col-span-7 card card-pad md:!p-8 reveal d1">
-      <div class="steps-list" id="ladder">
-        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><div class="k">1</div><div class="t-card">Record</div><p class="body mt-0.5">Studio, crew and three cameras. You bring the conversation.</p></div></div>
-        <div class="stop" aria-hidden="true">Most studios stop here</div>
-        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><div class="k">2</div><div class="t-card">Edit</div><p class="body mt-0.5">A tight, publish-ready episode with clean audio, your logo and your music.</p></div></div>
-        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><div class="k">3</div><div class="t-card">Package</div><p class="body mt-0.5">Titles and thumbnails made to get the click.</p></div></div>
-        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><div class="k">4</div><div class="t-card">Clip</div><p class="body mt-0.5">Subtitled short-form from every episode, ready for Reels, TikTok and Shorts.</p></div></div>
-        <div class="stop" aria-hidden="true">The good ones stop here</div>
-        <div class="step ours"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><div class="k">5</div><div class="t-card">Amplify</div><p class="body mt-0.5">We put ad spend behind the content that performs and turn attention into qualified leads.</p></div></div>
-        <div class="step ours"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><div class="k">6</div><div class="t-card">Report</div><p class="body mt-0.5">Reach, leads and revenue. Not vanity metrics.</p></div></div>
-        <div class="stop go" aria-hidden="true">We keep going</div>
-      </div>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="index.html#contact" class="btn btn-primary">Talk to us about done-for-you</a>
-        <a href="#rates" class="btn btn-quiet">Just the studio</a>
-      </div>
     </div>
   </div>
 </section>
@@ -834,6 +788,132 @@
   </div>
 </section>
 
+<!-- ============ INCLUDED ============ -->
+<section id="included" class="pt-20 md:pt-28">
+  <div class="wrap">
+    <div class="measure reveal">
+      <div class="eyebrow">In every session</div>
+      <h2 class="t-large mt-2">You're not booking a room. <span class="soft">You're hiring a crew.</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+      <div class="card card-pad reveal"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.9-3.6 3.5-5.4 6.5-5.4s5.6 1.8 6.5 5.4"/></svg></span><h3 class="t-card mt-5">An engineer, the whole time</h3><p class="body mt-1.5">Cameras, audio and lighting, adjusted as you go. You only think about the conversation.</p></div>
+      <div class="card card-pad reveal d1"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><h3 class="t-card mt-5">Three cameras, switched live</h3><p class="body mt-1.5">Multi-angle coverage switched live, plus every raw angle. Editing is priced separately.</p></div>
+      <div class="card card-pad reveal d2"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><h3 class="t-card mt-5">Broadcast microphones</h3><p class="body mt-1.5">Shure broadcast mics, with a clean track for every voice in the room.</p></div>
+      <div class="card card-pad reveal"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg></span><h3 class="t-card mt-5">Lighting, already set</h3><p class="body mt-1.5">Every set is lit for camera before you walk in. No fiddling, no waiting.</p></div>
+      <div class="card card-pad reveal d1"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3 class="t-card mt-5">Raw footage in 24 hours</h3><p class="body mt-1.5">Every angle and every track, delivered within a day of your session.</p></div>
+      <div class="card card-pad reveal d2"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 19.5V10l5.5-5 5.5 5v9.5"/><path d="M10 19.5v-5h4v5"/></svg></span><h3 class="t-card mt-5">A set that's yours</h3><p class="body mt-1.5">Bring props or branding and we'll style the set around your show.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="pt-20 md:pt-28">
+  <div class="wrap">
+    <div class="measure reveal">
+      <div class="eyebrow">How it works</div>
+      <h2 class="t-large mt-2">Book, record, get your footage. <span class="soft">Editing if you want it.</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 mt-8">
+      <div class="card card-pad md:!p-7 step-card reveal"><div class="eyebrow">Step one</div><span class="step-no" aria-hidden="true">01</span><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
+        <h3 class="t-section mt-5">Book</h3><p class="body mt-2">Pick your length, set and time, then pay by PayNow or card. Clear rates, no surprises.</p>
+        <div class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Takes about two minutes</div></div>
+      <div class="card card-pad md:!p-7 step-card reveal d1"><div class="eyebrow">Step two</div><span class="step-no" aria-hidden="true">02</span><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+        <h3 class="t-section mt-5">Record</h3><p class="body mt-2">Walk in, sit down and talk. Your engineer runs the cameras, sound and lighting.</p>
+        <div class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Engineer on every session</div></div>
+      <div class="card card-pad md:!p-7 step-card reveal d2"><div class="eyebrow">Step three</div><span class="step-no" aria-hidden="true">03</span><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></span>
+        <h3 class="t-section mt-5">Get your footage</h3><p class="body mt-2">Raw footage within 24 hours. Want it edited? Add an episode edit or clips, priced separately.</p>
+        <div class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Raw files the next day</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REEL ============ -->
+<section id="reel" class="pt-20 md:pt-28">
+  <div class="wrap grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-5 reveal">
+      <div class="eyebrow">Inside the studio</div>
+      <h2 class="t-large mt-2">One minute.<br /><span class="soft">The whole pipeline.</span></h2>
+      <p class="body mt-4 max-w-[44ch]">
+        From the room to the recording, the episode, the thumbnails and the clips. This is what a session at
+        WMS turns into.
+      </p>
+      <ol class="mt-6 flex flex-wrap gap-2" aria-label="Reel chapters">
+        <li class="tag">The Studio</li><li class="tag">The Production</li><li class="tag">The Episode</li>
+        <li class="tag">The Thumbnails</li><li class="tag">The Snippets</li>
+      </ol>
+    </div>
+    <div class="lg:col-span-7 reveal d1">
+      <button type="button" class="reel w-full text-left" data-video="REEL" data-title="Inside WMS Studio" data-cat="Studio reel · 1:06" aria-label="Play the WMS Studio reel">
+        <div class="media aspect-video">
+          <img src="assets/studio/reel-poster.jpg" alt="A recording session in progress at WMS Studio" />
+          <span class="play play-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span class="dur">1:06</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE DIFFERENCE ============ -->
+<section id="difference" class="pt-20 md:pt-28">
+  <div class="wrap grid lg:grid-cols-12 gap-8 lg:gap-12">
+    <div class="lg:col-span-5 reveal">
+      <div class="eyebrow">The difference</div>
+      <h2 class="t-large mt-2">The recording is where we start.</h2>
+      <p class="body mt-4 max-w-[46ch]">
+        Most studios hand over raw files and wish you luck. We're a content studio first. The team that records
+        your episode can edit it, package it, cut it into clips and run ads behind the ones that work, then report
+        back on leads and revenue.
+      </p>
+      <div class="media aspect-[4/3] mt-8 hidden lg:block">
+        <img src="assets/studio/bts-shoot.jpg" loading="lazy" alt="A two-person interview being filmed on the Library set" />
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 card card-pad md:!p-8 reveal d1">
+      <div class="steps-list" id="ladder">
+        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><div class="k">1</div><div class="t-card">Record</div><p class="body mt-0.5">Studio, crew and three cameras. You bring the conversation.</p></div></div>
+        <div class="stop" aria-hidden="true">Most studios stop here</div>
+        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><div class="k">2</div><div class="t-card">Edit</div><p class="body mt-0.5">A tight, publish-ready episode with clean audio, your logo and your music.</p></div></div>
+        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><div class="k">3</div><div class="t-card">Package</div><p class="body mt-0.5">Titles and thumbnails made to get the click.</p></div></div>
+        <div class="step"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><div class="k">4</div><div class="t-card">Clip</div><p class="body mt-0.5">Subtitled short-form from every episode, ready for Reels, TikTok and Shorts.</p></div></div>
+        <div class="stop" aria-hidden="true">The good ones stop here</div>
+        <div class="step ours"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><div class="k">5</div><div class="t-card">Amplify</div><p class="body mt-0.5">We put ad spend behind the content that performs and turn attention into qualified leads.</p></div></div>
+        <div class="step ours"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><div class="k">6</div><div class="t-card">Report</div><p class="body mt-0.5">Reach, leads and revenue. Not vanity metrics.</p></div></div>
+        <div class="stop go" aria-hidden="true">We keep going</div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="index.html#contact" class="btn btn-primary">Talk to us about done-for-you</a>
+        <a href="#rates" class="btn btn-quiet">Just the studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AT A GLANCE ============ -->
+<section class="pt-16 md:pt-20">
+  <div class="wrap">
+    <div class="card card-pad md:!p-8 reveal">
+      <div class="eyebrow">WMS Studio at a glance</div>
+      <h2 class="t-section mt-2">A podcast studio, crew and growth team in Kallang.</h2>
+      <dl class="glance mt-6">
+        <div><dt>Location</dt><dd>Kallang, Singapore, near Mattar MRT</dd></div>
+        <div><dt>Sessions</dt><dd>1 to 4 hours. Mon to Fri 11am to 8pm, Sat 11am to 5pm</dd></div>
+        <div><dt>Production</dt><dd>Three cameras switched live, broadcast audio</dd></div>
+        <div><dt>Options</dt><dd>Filming only. Add editing, clips or ads at extra cost</dd></div>
+        <div><dt>Best for</dt><dd>Founders, advisers, lawyers and coaches</dd></div>
+        <div><dt>Price</dt><dd>Filming from $250 an hour, editing from $270. No GST</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TERMS ============ -->
 <section id="terms" class="pt-20 md:pt-28">
   <div class="wrap">
@@ -1039,6 +1119,10 @@
 
   const RATES = { 1: 250, 2: 470, 3: 690, 4: 910 };
 
+  /* 360° photos of each set (equirectangular .jpg, e.g. from an Insta360 or a phone's 360 mode).
+     Put the file in assets/studio/ and add its path here; the "Look around in 360°" button then appears. */
+  const PANORAMAS = { 'The Library': '', 'The Lounge': '', 'The Den': '' };
+
   function waLink(text){ return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text); }
   // Open in a new tab; if a pop-up blocker or an in-app browser (Instagram, Facebook) refuses, go there directly.
   function go(url){ const w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (_) {} } else { location.href = url; } }
@@ -1072,6 +1156,132 @@
       if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(e => io.observe(e));
+  })();
+
+  /* ---------- phone tabs + desktop nav: highlight the section you're in ---------- */
+  (function(){
+    const links = document.querySelectorAll('[data-tab]');
+    const ids = [...new Set([...links].map(a => a.dataset.tab))];
+    const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
+    const row = document.querySelector('.tabs-row');
+    let current = '';
+    function update(){
+      const line = window.innerHeight * 0.35;
+      let id = '';
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= line) id = s.id; });
+      const last = secs[secs.length - 1];
+      if (id && last && id === last.id && last.getBoundingClientRect().bottom < 0) id = '';
+      if (id === current) return;
+      current = id;
+      links.forEach(a => a.classList.toggle('on', a.dataset.tab === id));
+      const on = row && row.querySelector('.tab.on');
+      if (on && row.scrollWidth > row.clientWidth){
+        row.scrollTo({ left: Math.max(0, on.offsetLeft - 20), behavior: 'smooth' });
+      }
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ---------- set galleries + full-screen photo and 360° viewer ---------- */
+  (function(){
+    const box = document.createElement('div');
+    box.className = 'pbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Studio photos');
+    box.innerHTML = '<div class="pbox-top"><div><div class="eyebrow" data-p="k"></div><div class="text-[17px] font-semibold mt-0.5" data-p="t"></div></div>' +
+      '<button type="button" class="vbox-x !static" data-p="x" aria-label="Close">✕</button></div>' +
+      '<div class="pbox-stage" data-p="stage"></div>';
+    document.body.appendChild(box);
+    const $p = k => box.querySelector('[data-p="' + k + '"]');
+    let list = [], idx = 0, lastFocus = null, viewer = null;
+
+    function close(){
+      if (!box.classList.contains('open')) return;
+      box.classList.remove('open'); document.body.classList.remove('locked');
+      if (viewer && viewer.destroy) { try { viewer.destroy(); } catch (_) {} } viewer = null;
+      $p('stage').replaceChildren();
+      if (lastFocus) lastFocus.focus();
+    }
+    function openBox(kicker){
+      lastFocus = document.activeElement;
+      $p('k').textContent = kicker;
+      box.classList.add('open'); document.body.classList.add('locked');
+      $p('x').focus();
+    }
+    function showPhoto(){
+      const it = list[idx];
+      $p('t').textContent = it.cap + (list.length > 1 ? '  ·  ' + (idx + 1) + ' of ' + list.length : '');
+      const img = document.createElement('img'); img.src = it.src; img.alt = it.alt;
+      const kids = [img];
+      if (list.length > 1){
+        const mk = (cls, label, txt, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gal-btn ' + cls; b.setAttribute('aria-label', label); b.textContent = txt;
+          b.disabled = (d < 0 ? idx === 0 : idx === list.length - 1); b.addEventListener('click', () => { idx += d; showPhoto(); }); return b; };
+        kids.push(mk('prev', 'Previous photo', '‹', -1), mk('next', 'Next photo', '›', 1));
+      }
+      $p('stage').replaceChildren(...kids);
+    }
+    box.addEventListener('click', e => { if (e.target === box || e.target === $p('stage') || e.target.closest('[data-p="x"]')) close(); });
+    document.addEventListener('keydown', e => {
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (!viewer && e.key === 'ArrowRight' && idx < list.length - 1){ idx++; showPhoto(); }
+      if (!viewer && e.key === 'ArrowLeft' && idx > 0){ idx--; showPhoto(); }
+    });
+
+    document.querySelectorAll('.gal').forEach(g => {
+      const track = g.querySelector('.gal-track');
+      const slides = [...g.querySelectorAll('.gal-slide')];
+      const dots = g.querySelector('.gal-dots'), count = g.querySelector('.gal-count');
+      const prev = g.querySelector('.prev'), next = g.querySelector('.next');
+      const n = slides.length;
+      if (n < 2){ [dots, count, prev, next].forEach(x => x && x.remove()); }
+      else { dots.innerHTML = '<span></span>'.repeat(n); }
+      const at = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      function sync(){
+        if (n < 2) return;
+        const i = at();
+        [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i));
+        count.textContent = (i + 1) + ' / ' + n;
+        prev.disabled = i === 0; next.disabled = i === n - 1;
+      }
+      const goTo = i => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+      if (prev) prev.addEventListener('click', () => goTo(Math.max(0, at() - 1)));
+      if (next) next.addEventListener('click', () => goTo(Math.min(n - 1, at() + 1)));
+      track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+      sync();
+      slides.forEach((s, i) => s.addEventListener('click', () => {
+        list = slides.map(x => ({ src: x.querySelector('img').src, alt: x.querySelector('img').alt, cap: x.querySelector('.gal-cap').textContent }));
+        idx = i; openBox(g.dataset.gal); showPhoto();
+      }));
+    });
+
+    // 360° view, loaded only when someone asks for it
+    let pannellumLoad = null;
+    function loadPannellum(){
+      if (window.pannellum) return Promise.resolve();
+      if (pannellumLoad) return pannellumLoad;
+      pannellumLoad = new Promise((ok, fail) => {
+        const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css';
+        const js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js';
+        js.onload = ok; js.onerror = () => { pannellumLoad = null; fail(); };
+        document.head.append(css, js);
+      });
+      return pannellumLoad;
+    }
+    document.querySelectorAll('[data-pano-for]').forEach(b => {
+      const src = PANORAMAS[b.dataset.panoFor];
+      if (!src) return;
+      b.hidden = false;
+      b.addEventListener('click', () => {
+        openBox(b.dataset.panoFor); $p('t').textContent = 'Drag to look around';
+        const el = document.createElement('div'); el.className = 'pbox-pano'; el.id = 'panoView';
+        $p('stage').replaceChildren(el);
+        loadPannellum().then(() => {
+          if (!box.classList.contains('open')) return;
+          viewer = window.pannellum.viewer('panoView', { type: 'equirectangular', panorama: src, autoLoad: true, showZoomCtrl: false, compass: false, hfov: 100 });
+        }).catch(() => { el.innerHTML = '<p class="hint p-6">The 360° view couldn\'t load. Please try again.</p>'; });
+      });
+    });
   })();
 
   /* ---------- booking ---------- */
