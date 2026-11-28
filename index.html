@@ -361,6 +361,18 @@
   .fit-list li:has(.no){ color:var(--mute); }
   .fit-alt{ margin-top:24px; padding-top:18px; border-top:1px solid var(--hair); }
 
+  /* ---------- OTHER WAYS ---------- */
+  .other{ display:grid; grid-template-columns:120px 1fr; overflow:hidden; transition:transform .4s var(--ease), border-color .25s ease; }
+  @media (min-width:640px){ .other{ grid-template-columns:180px 1fr; } }
+  .other-ph{ display:block; overflow:hidden; background:var(--fill); }
+  .other-ph img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s var(--ease); }
+  .other-txt{ display:block; padding:18px 18px 20px; }
+  @media (min-width:768px){ .other-txt{ padding:24px; } }
+  .other:hover{ transform:translateY(-3px); border-color:rgba(224,145,58,.4); }
+  .other:hover .other-ph img{ transform:scale(1.05); }
+  .other:active{ transform:scale(.985); }
+  .other:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+
   /* ---------- COACHING ---------- */
   .check-list li{ display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--hair); font-size:15px; line-height:1.45; color:var(--ink); }
   .check-list li:first-child{ border-top:0; }
@@ -501,10 +513,9 @@
     <div class="hidden md:flex items-center gap-7">
       <a href="#services" class="nav-link">Done for you</a>
       <a href="#results" class="nav-link">Results</a>
+      <a href="#approach" class="nav-link">How we work</a>
       <a href="studio.html" class="nav-link">Studio</a>
-      <a href="#coaching" class="nav-link">Coaching</a>
-      <a href="#work" class="nav-link">Work</a>
-      <a href="#about" class="nav-link">About</a>
+      <a href="coaching.html" class="nav-link">Coaching</a>
     </div>
     <div class="flex items-center gap-2">
       <a href="studio.html" class="btn btn-ghost btn-sm md:hidden">Studio</a>
@@ -519,9 +530,8 @@
       <a href="#services" class="mob-link">Done for you</a>
       <a href="#results" class="mob-link">Client results</a>
       <a href="studio.html" class="mob-link">Studio hire</a>
-      <a href="#coaching" class="mob-link">Coaching</a>
-      <a href="#work" class="mob-link">Our work</a>
-      <a href="#about" class="mob-link">About</a>
+      <a href="#approach" class="mob-link">How we work</a>
+      <a href="coaching.html" class="mob-link">Coaching</a>
       <a href="#contact" data-book class="btn btn-primary btn-wide mt-4 mb-2">Book a discovery call</a>
     </div>
   </div>
@@ -562,7 +572,7 @@
           </span>
           <span class="pick-go" aria-hidden="true">→</span>
         </a>
-        <a href="#coaching" class="pick">
+        <a href="coaching.html" class="pick">
           <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M14.5 14.6c2.4.1 4.3 1.6 5 4.4"/></svg></span>
           <span class="pick-text">
             <span class="pick-k">Done with you</span>
@@ -582,38 +592,13 @@
   </div>
 </section>
 
-<!-- ============ WHO WE ARE ============ -->
-<section id="about" class="pt-20 md:pt-28">
-  <div class="wrap grid lg:grid-cols-12 gap-4">
-    <div class="lg:col-span-7 card card-pad md:!p-9 flex flex-col justify-between gap-8 reveal">
-      <div>
-        <div class="eyebrow">Who we are</div>
-        <h2 class="t-large mt-3">We lead with strategy, not just cameras. <span class="soft">We carry the weight so you can stay focused on your message.</span></h2>
-      </div>
-      <p class="body max-w-[56ch]">Win Media Studios is a Singapore-based content production and personal branding studio. We partner with founders and professionals to grow their influence through strategic, done-for-you content systems.</p>
-    </div>
-    <div class="lg:col-span-5 grid gap-4">
-      <div class="card card-pad md:!p-7 reveal">
-        <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M14.5 14.6c2.4.1 4.3 1.6 5 4.4"/></svg></span>
-        <h3 class="t-card mt-4">A partner, not a vendor</h3>
-        <p class="body mt-1.5">We understand your industry and bring the thinking: positioning, funnels and authority systems, not only the production.</p>
-      </div>
-      <div class="card card-pad md:!p-7 reveal">
-        <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span>
-        <h3 class="t-card mt-4">Built for the long game</h3>
-        <p class="body mt-1.5">Brand is an investment, not a cost. We make credible offline experts look like the authority they already are, online.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ SERVICES ============ -->
 <section id="services" class="pt-20 md:pt-28">
   <div class="wrap">
     <div class="measure reveal">
       <div class="eyebrow">What we do</div>
       <h2 class="t-large mt-2">One studio for your whole authority engine.</h2>
-      <p class="body mt-3 max-w-[58ch]">From the first strategy call to the published post, we own the craft end to end, so the only thing on your plate is showing up.</p>
+      <p class="body mt-3 max-w-[60ch]">We lead with strategy, not just cameras. From the first strategy call to the published post, we run your content end to end, so the only thing on your plate is showing up.</p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
       <article class="card card-pad md:!p-7 flex flex-col reveal">
@@ -643,7 +628,7 @@
     </div>
     <div class="mt-8 flex flex-wrap items-center gap-3 reveal">
       <a href="#contact" data-book data-interest="Done-for-you content" class="btn btn-primary">Book a discovery call <span class="arrow" aria-hidden="true">→</span></a>
-      <a href="#work" class="btn btn-ghost"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>See our work</a>
+      <a href="#results" class="btn btn-ghost">See client results</a>
     </div>
   </div>
 </section>
@@ -770,147 +755,6 @@
   </div>
 </section>
 
-<!-- ============ STUDIO TEASER ============ -->
-<section id="studio" class="pt-20 md:pt-28">
-  <div class="wrap">
-    <div class="card glow overflow-hidden grid lg:grid-cols-12 reveal">
-      <div class="lg:col-span-6 card-pad md:!p-10 flex flex-col justify-center">
-        <div class="eyebrow">WMS Studio · Kallang</div>
-        <h2 class="t-large mt-3">Our own podcast studio. <span class="soft">You bring the conversation. Our crew runs everything else.</span></h2>
-        <p class="body mt-4 max-w-[48ch]">Three dressed sets, three cameras switched live and an engineer on every session, with raw footage back within 24 hours. Book an hour, or hand us the whole show.</p>
-        <div class="flex flex-wrap gap-1.5 mt-5"><span class="tag">The Library</span><span class="tag">The Lounge</span><span class="tag">The Den</span></div>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="studio.html" class="btn btn-primary">Explore the studio <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="studio.html#book" class="btn btn-ghost">Book a session</a>
-        </div>
-      </div>
-      <div class="lg:col-span-6 grid grid-cols-2 gap-1.5 p-1.5 lg:pl-0">
-        <div class="media !rounded-[16px] col-span-2 aspect-[16/9]"><img src="assets/studio/set-a.jpg" loading="lazy" alt="The Library set at WMS Studio" /></div>
-        <div class="media !rounded-[16px] aspect-[4/3]"><img src="assets/studio/set-b.jpg" loading="lazy" alt="The Lounge set at WMS Studio" /></div>
-        <div class="media !rounded-[16px] aspect-[4/3]"><img src="assets/studio/set-c.jpg" loading="lazy" alt="The Den set at WMS Studio" /></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ COACHING ============ -->
-<section id="coaching" class="pt-20 md:pt-28">
-  <div class="wrap">
-    <div class="measure reveal">
-      <div class="eyebrow">Coaching · Done with you</div>
-      <h2 class="t-large mt-2">Make your own content. <span class="soft">With Raymond in your corner.</span></h2>
-      <p class="body mt-3 max-w-[60ch]">For business owners and professionals who want to create content themselves but aren't ready to hire an agency.
-        You learn how to turn what you know into content that brings you clients and grows your personal brand, with one-to-one calls and feedback between them.</p>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-4 mt-8">
-      <div class="lg:col-span-5 card glow card-pad md:!p-8 flex flex-col reveal">
-        <div class="flex items-center justify-between gap-3">
-          <div class="text-[17px] font-semibold">3-month coaching</div>
-          <span class="pill pill-accent nodot">1:1 with Raymond</span>
-        </div>
-        <div class="mt-4 flex items-baseline gap-2"><span class="t-big grad">S$3,000</span></div>
-        <div class="body mt-2">for 3 months, paid upfront. That's S$1,000 a month.</div>
-        <hr class="hair my-6" />
-        <div class="phase"><span class="n">1</span><div><div class="t-card !text-[17px]">Month one: every week</div><p class="body mt-1">A call each week to set your message, your content plan and your filming routine.</p></div></div>
-        <div class="phase"><span class="n">2</span><div><div class="t-card !text-[17px]">Months two and three: every two weeks</div><p class="body mt-1">Two calls a month to review what you've posted and plan what comes next.</p></div></div>
-        <div class="phase"><span class="n">3</span><div><div class="t-card !text-[17px]">WhatsApp, in between</div><p class="body mt-1">Send your scripts, drafts and videos for feedback between calls.</p></div></div>
-        <div class="mt-auto pt-7 flex flex-wrap gap-3">
-          <a href="#contact" data-book data-interest="Coaching" class="btn btn-primary">Ask about coaching <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <p class="hint mt-3">Calls are online, so you can join from anywhere. Prices in SGD.</p>
-      </div>
-
-      <div class="lg:col-span-7 grid gap-4">
-        <div class="card card-pad md:!p-8 reveal d1">
-          <h3 class="eyebrow">What we work on</h3>
-          <ul class="check-list mt-3">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your message and positioning, so people know what you do and why you</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A content plan you can keep up with, built around your week</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Scripts and hooks that sound like you, not like everyone else</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Filming and editing on your own phone, simply</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Turning viewers into enquiries and clients</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Honest feedback on what you post, and what to change</span></li>
-          </ul>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div class="card card-pad md:!p-7 reveal d2">
-            <h3 class="eyebrow">Right for you if</h3>
-            <p class="body mt-2">You'd rather film and post yourself, and want someone who has done it for 50+ clients to show you how.</p>
-          </div>
-          <div class="card card-pad md:!p-7 reveal d3">
-            <h3 class="eyebrow">Want it all done for you?</h3>
-            <p class="body mt-2">Our done-for-you service runs your content for you, from strategy to filming to ads.</p>
-            <a href="#services" class="lnk inline-block mt-3 text-[15px] font-semibold">See done for you →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WORK ============ -->
-<section id="work" class="pt-20 md:pt-28">
-  <div class="wrap">
-    <div class="flex flex-wrap items-end justify-between gap-4 reveal">
-      <div>
-        <div class="eyebrow">Selected work</div>
-        <h2 class="t-large mt-2">Real people. <span class="soft">Real authority.</span></h2>
-      </div>
-      <p class="body max-w-[38ch]">A glimpse of the founders and experts we've helped step into the spotlight.</p>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 mt-8">
-      <a href="https://www.youtube.com/watch?v=j4MD41WDV_Y" target="_blank" rel="noopener" class="workcard reveal" data-video="j4MD41WDV_Y" data-cat="Financial Advisory" data-title="6 Bible investment principles that made me millions" data-client="Gabriel Wong">
-        <div class="cover"><img src="https://i.ytimg.com/vi/j4MD41WDV_Y/maxresdefault.jpg" loading="lazy" alt="Gabriel Wong — 6 Bible investment principles that made me millions" /><span class="dur">25:30</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-        <div class="mood mt-4">Financial Advisory</div>
-        <div class="wc-title text-[17px] font-semibold tracking-[-.015em] leading-snug mt-1">6 investment principles that made me millions</div>
-        <div class="hint mt-0.5">Gabriel Wong</div>
-      </a>
-      <a href="https://www.youtube.com/watch?v=dgEGrvfpmI4" target="_blank" rel="noopener" class="workcard reveal d1" data-video="dgEGrvfpmI4" data-cat="Real Estate" data-title="Spotting undervalued properties: the 3P framework" data-client="Jared Tan">
-        <div class="cover"><img src="https://i.ytimg.com/vi/dgEGrvfpmI4/maxresdefault.jpg" loading="lazy" alt="Jared Tan — Spotting undervalued properties: the 3P framework" /><span class="dur">56:46</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-        <div class="mood mt-4">Real Estate</div>
-        <div class="wc-title text-[17px] font-semibold tracking-[-.015em] leading-snug mt-1">Spotting undervalued properties</div>
-        <div class="hint mt-0.5">Jared Tan</div>
-      </a>
-      <a href="https://www.youtube.com/watch?v=NErF6z-9KiE" target="_blank" rel="noopener" class="workcard reveal d2" data-video="NErF6z-9KiE" data-cat="Coaching" data-title="From ambition to addiction: the dopamine trap of our generation" data-client="Melvin Soh">
-        <div class="cover"><img src="https://i.ytimg.com/vi/NErF6z-9KiE/maxresdefault.jpg" loading="lazy" alt="Melvin Soh — From ambition to addiction: the dopamine trap of our generation" /><span class="dur">1:26:11</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-        <div class="mood mt-4">Coaching</div>
-        <div class="wc-title text-[17px] font-semibold tracking-[-.015em] leading-snug mt-1">From ambition to addiction</div>
-        <div class="hint mt-0.5">Melvin Soh</div>
-      </a>
-      <a href="https://www.youtube.com/watch?v=tnjE323SlxM" target="_blank" rel="noopener" class="workcard reveal" data-video="tnjE323SlxM" data-cat="Legal" data-title="Being good at your job doesn't always save you" data-client="Jonathan Wong &amp; Ivan Lee">
-        <div class="cover"><img src="https://i.ytimg.com/vi/tnjE323SlxM/maxresdefault.jpg" loading="lazy" alt="Jonathan Wong and Ivan Lee — Being good at your job doesn't always save you" /><span class="dur">32:51</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-        <div class="mood mt-4">Legal</div>
-        <div class="wc-title text-[17px] font-semibold tracking-[-.015em] leading-snug mt-1">Being good at your job isn't enough</div>
-        <div class="hint mt-0.5">Jonathan Wong &amp; Ivan Lee</div>
-      </a>
-      <a href="https://www.youtube.com/watch?v=dpDb4x9lorc" target="_blank" rel="noopener" class="workcard reveal d1" data-video="dpDb4x9lorc" data-cat="Entrepreneurship" data-title="Turning 8 failures into an 8-figure empire" data-client="Ma Yi Duo">
-        <div class="cover"><img src="https://i.ytimg.com/vi/dpDb4x9lorc/maxresdefault.jpg" loading="lazy" alt="Ma Yi Duo — Turning 8 failures into an 8-figure empire" /><span class="dur">53:38</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-        <div class="mood mt-4">Entrepreneurship</div>
-        <div class="wc-title text-[17px] font-semibold tracking-[-.015em] leading-snug mt-1">8 failures into an 8-figure empire</div>
-        <div class="hint mt-0.5">Ma Yi Duo</div>
-      </a>
-      <a href="https://www.youtube.com/watch?v=TtGYEGLVZAQ" target="_blank" rel="noopener" class="workcard reveal d2" data-video="TtGYEGLVZAQ" data-cat="Tax &amp; Property" data-title="The tax mistake almost every commercial property buyer makes" data-client="Tina Tan">
-        <div class="cover"><img src="https://i.ytimg.com/vi/TtGYEGLVZAQ/maxresdefault.jpg" loading="lazy" alt="Tina Tan — The tax mistake almost every commercial property buyer makes" /><span class="dur">27:41</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
-        <div class="mood mt-4">Tax &amp; Property</div>
-        <div class="wc-title text-[17px] font-semibold tracking-[-.015em] leading-snug mt-1">The tax mistake buyers keep making</div>
-        <div class="hint mt-0.5">Tina Tan</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONIAL ============ -->
-<section class="pt-20 md:pt-28">
-  <div class="wrap">
-    <div class="card card-pad md:!p-12 text-center reveal">
-      <div class="quote-mark" aria-hidden="true">“</div>
-      <blockquote class="t-large mx-auto max-w-[860px] mt-4">They didn't just hand us files. They handed us a system. <span class="soft">For the first time our brand online looks like the authority we are offline.</span></blockquote>
-      <div class="hint mt-6 font-semibold uppercase tracking-[.08em]">A Win Media Studios client</div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ IS THIS FOR YOU ============ -->
 <section id="fit" class="pt-20 md:pt-28">
   <div class="wrap">
@@ -928,9 +772,36 @@
         <ul class="fit-list mt-4"><li><span class="fit-ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span>You don't have an offer or a business that makes money yet.</span></li><li><span class="fit-ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span>You want a quick trick to go viral, not a brand that brings you clients.</span></li><li><span class="fit-ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span>You can't make time to film once or twice a month.</span></li><li><span class="fit-ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span>You want to be in front of the camera without being involved in the message.</span></li></ul>
         <div class="fit-alt mt-auto">
           <p class="body">Rather make your content yourself, with someone guiding you?</p>
-          <a href="#coaching" class="lnk inline-block mt-1.5 text-[15px] font-semibold">See coaching →</a>
+          <a href="coaching.html" class="lnk inline-block mt-1.5 text-[15px] font-semibold">See coaching →</a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OTHER WAYS ============ -->
+<section id="other" class="pt-20 md:pt-28">
+  <div class="wrap">
+    <div class="eyebrow reveal">Other ways to work with us</div>
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <a href="studio.html" class="card other reveal">
+        <span class="other-ph"><img src="assets/studio/set-a.jpg" loading="lazy" alt="The Library set at WMS Studio" /></span>
+        <span class="other-txt">
+          <span class="pick-k">Studio hire</span>
+          <span class="t-section block mt-1">Book the podcast studio</span>
+          <span class="body block mt-1.5">Three sets and a crew in Kallang. From $250 for the 1st hour, then $220/hr after.</span>
+          <span class="lnk inline-block mt-3 text-[15px] font-semibold">See the studio →</span>
+        </span>
+      </a>
+      <a href="coaching.html" class="card other reveal d1">
+        <span class="other-ph"><img src="assets/studio/bts-camera.jpg" loading="lazy" alt="A WMS crew member checking a shot on camera" /></span>
+        <span class="other-txt">
+          <span class="pick-k">Coaching · done with you</span>
+          <span class="t-section block mt-1">Learn to make your own</span>
+          <span class="body block mt-1.5">1:1 content coaching with Raymond, from anywhere. S$3,000 for 3 months.</span>
+          <span class="lnk inline-block mt-3 text-[15px] font-semibold">See coaching →</span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -963,7 +834,7 @@
       <div class="eyebrow mb-3">Explore</div>
       <ul class="space-y-2 text-[15px]">
         <li><a href="#services" class="nav-link">Done for you</a></li><li><a href="#results" class="nav-link">Client results</a></li><li><a href="studio.html" class="nav-link">Studio hire</a></li>
-        <li><a href="#coaching" class="nav-link">Coaching</a></li><li><a href="#work" class="nav-link">Our work</a></li><li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#approach" class="nav-link">How we work</a></li><li><a href="coaching.html" class="nav-link">Coaching</a></li>
       </ul>
     </div>
     <div class="md:col-span-4">
@@ -1349,6 +1220,13 @@
       el.addEventListener('click', e=>{ e.preventDefault(); preselect(el.getAttribute('data-interest')); openModal(); });
     });
     modal.querySelectorAll('[data-close]').forEach(el=> el.addEventListener('click', closeModal));
+    // Other pages link to index.html#call-coaching (or #call) to open this form straight away.
+    if (/^#call(-coaching)?$/.test(location.hash)){
+      if (location.hash === '#call-coaching') preselect('Coaching');
+      try { history.replaceState(null, '', location.pathname + '#contact'); } catch (_) {}
+      document.getElementById('contact').scrollIntoView();
+      openModal();
+    }
     document.addEventListener('keydown', e=>{ if (e.key==='Escape' && modal.classList.contains('open')) closeModal(); });
 
     calPrev.addEventListener('click', ()=>{ view.setMonth(view.getMonth()-1); renderCal(); });
