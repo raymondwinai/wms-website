@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Which creator are you? The Creator Archetype quiz | Win Media Studios</title>
+<meta name="description" content="Eight quick questions. Find your creator archetype, the famous creators you're most like, and the content formats that suit you. Free, about 2 minutes." />
+<link rel="canonical" href="https://winmediastudios.com/quiz" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://winmediastudios.com/quiz" />
+<meta property="og:site_name" content="Win Media Studios" />
+<meta property="og:title" content="There are 8 kinds of creator. Which one are you?" />
+<meta property="og:description" content="Find your creator archetype, the famous creators you're most like, and the content that suits you. Free, about 2 minutes." />
+<meta property="og:image" content="https://winmediastudios.com/assets/hero-bg.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" type="image/png" href="assets/brand/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/brand/icon-192.png" />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/hero-bg.jpg" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          page: 'var(--page)', card: 'var(--card)', group: 'var(--group)', fill: 'var(--fill)',
+          ink: 'var(--ink)', mute: 'var(--mute)', dim: 'var(--dim)', accent: 'var(--accent)'
+        },
+        fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"SF Pro Display"','"SF Pro Text"','"Helvetica Neue"','system-ui','"Segoe UI"','Roboto','sans-serif'] }
+      }
+    }
+  };
+</script>
+
+<style>
+  /* ---------- TOKENS: same as index.html (dark only, WMS bronze, Satoshi headlines, glass cards) ---------- */
+  :root{
+    color-scheme:dark;
+    --page:#0a0a0a; --card:rgba(255,255,255,.045); --group:rgba(255,255,255,.06); --fill:rgba(255,255,255,.1); --hair:rgba(255,255,255,.1);
+    --ink:#f6f2ea; --mute:#aaa397; --dim:#857f75;
+    --accent:#E0913A; --accent-hover:#EAA04E; --accent-ink:#EDB266; --on-accent:#1a1206; --accent-soft:rgba(224,145,58,.15);
+    --grad:linear-gradient(135deg,#C8862F,#EDB266 55%,#F6DCA8);
+    --red:#ff6b5e;
+    --glow:radial-gradient(120% 90% at 100% 0%, rgba(224,145,58,.17), transparent 55%);
+    --display:'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --sans:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Roboto, sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    --r:22px;
+    --glass:rgba(10,10,10,.72);
+    /* depth: base page → elevated card → floating panel */
+    --lift-1:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 30px -22px rgba(0,0,0,.9);
+    --lift-2:0 1px 0 rgba(255,255,255,.05) inset, 0 30px 70px -34px rgba(224,145,58,.28), 0 18px 40px -24px rgba(0,0,0,.9);
+  }
+
+  html{ background:var(--page); }
+  body{ background:var(--page); color:var(--ink); font:400 17px/1.5 var(--sans); letter-spacing:-.01em;
+        -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; overflow-x:hidden; }
+  ::selection{ background:var(--accent); color:var(--on-accent); }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 20px; }
+  @media (min-width:768px){ .wrap{ padding:0 32px; } }
+  [hidden]{ display:none !important; }
+
+  /* ---------- TYPE ---------- */
+  .t-hero{ text-wrap:balance; font-family:var(--display); font-size:clamp(40px,6.4vw,72px); font-weight:500; letter-spacing:-.03em; line-height:1.03; }
+  .t-large{ text-wrap:balance; font-family:var(--display); font-size:clamp(28px,4vw,40px); font-weight:500; letter-spacing:-.025em; line-height:1.1; }
+  .t-section{ text-wrap:balance; font-family:var(--display); font-size:clamp(21px,2.4vw,25px); font-weight:500; letter-spacing:-.015em; line-height:1.25; }
+  .t-card{ font-size:17px; font-weight:600; letter-spacing:-.02em; line-height:1.3; }
+  .lead{ font-size:clamp(17px,1.6vw,19px); line-height:1.6; color:var(--mute); }
+  .body{ font-size:15.5px; line-height:1.7; color:var(--mute); letter-spacing:-.005em; }
+  .hint{ font-size:13px; line-height:1.5; color:var(--dim); letter-spacing:0; }
+  .eyebrow{ font-size:12.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); }
+  .soft{ color:var(--mute); font-weight:400; }
+  .hl{ color:var(--accent-ink); }
+  .lnk{ display:inline-block; color:var(--accent-ink); border-radius:4px; transition:opacity .2s ease, transform .3s var(--spring); }
+  .lnk:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .lnk:active{ opacity:.6; transform:scale(.98); }
+  .lnk:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+
+  /* ---------- SURFACES ---------- */
+  .card{ background:var(--card); border:1px solid var(--hair); border-radius:var(--r); box-shadow:var(--lift-1); }
+  .card-pad{ padding:22px; }
+  @media (min-width:768px){ .card-pad{ padding:30px; } }
+  .glow{ background:var(--glow), var(--card); border-color:rgba(224,145,58,.28); }
+  .float{ box-shadow:var(--lift-2); }
+
+  /* ---------- BUTTONS (transform and opacity only) ---------- */
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:980px;
+        font-size:15.5px; font-weight:600; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; border:1px solid transparent;
+        transition:transform .35s var(--spring), opacity .2s ease; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:scale(.96); }
+  .btn:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+  .btn-primary{ background:var(--accent); color:var(--on-accent); box-shadow:0 12px 30px -12px rgba(224,145,58,.6); }
+  .btn-primary:hover{ background:var(--accent-hover); }
+  .btn-ghost{ background:rgba(255,255,255,.06); color:var(--ink); border-color:rgba(255,255,255,.2); }
+  .btn-ghost:hover{ background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.3); }
+  .btn-wide{ width:100%; min-height:54px; font-size:17px; }
+  .btn[disabled]{ opacity:.5; pointer-events:none; }
+  .btn .arrow{ font-weight:500; }
+  .text-btn{ background:none; border:0; color:var(--mute); font-size:14.5px; cursor:pointer; min-height:44px; padding:0 4px; border-radius:8px;
+             transition:opacity .2s ease, transform .3s var(--spring); }
+  .text-btn:hover{ color:var(--ink); }
+  .text-btn:active{ opacity:.6; transform:scale(.97); }
+  .text-btn:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+
+  .chip-glass{ display:inline-flex; align-items:center; gap:9px; padding:8px 16px; border-radius:980px; font-size:13px; color:var(--mute);
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .dotb{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .pill{ display:inline-flex; align-items:center; padding:5px 12px; border-radius:980px; font-size:13px; font-weight:600; white-space:nowrap; }
+  .pill-accent{ background:var(--accent-soft); color:var(--accent-ink); }
+  .pill-grey{ background:var(--fill); color:var(--mute); }
+
+  /* ---------- NAV ---------- */
+  .nav{ position:sticky; top:0; z-index:50; background:var(--glass);
+        backdrop-filter:saturate(180%) blur(22px); -webkit-backdrop-filter:saturate(180%) blur(22px); border-bottom:.5px solid var(--hair); }
+  .logo-link{ display:inline-flex; border-radius:6px; transition:opacity .2s ease, transform .3s var(--spring); }
+  .logo-link:hover{ opacity:.8; }
+  .logo-link:active{ transform:scale(.96); }
+  .logo-link:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:4px; }
+  .nav-link{ font-size:14px; color:var(--mute); padding:8px 2px; border-radius:6px; transition:opacity .2s ease; }
+  .nav-link:hover{ color:var(--ink); }
+  .nav-link:active{ opacity:.6; }
+  .nav-link:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+
+  /* ---------- BACKGROUND: layered bronze glows behind the quiz screens ---------- */
+  .ambient{ position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(55% 40% at 88% -5%, rgba(224,145,58,.16), transparent 62%),
+      radial-gradient(45% 35% at -5% 105%, rgba(224,145,58,.08), transparent 60%),
+      radial-gradient(30% 25% at 50% 40%, rgba(255,255,255,.025), transparent 70%); }
+
+  /* ---------- INTRO HERO ---------- */
+  .hero-x{ position:relative; isolation:isolate; overflow:hidden; }
+  .hero-bg{ position:absolute; inset:0; z-index:-1; }
+  .hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:.5; }
+  .hero-bg::after{ content:""; position:absolute; inset:0;
+    background:radial-gradient(70% 60% at 30% 35%, rgba(10,10,10,.55), rgba(10,10,10,.35) 70%, rgba(10,10,10,.6)),
+               linear-gradient(to bottom, rgba(10,10,10,.55), rgba(10,10,10,.2) 35%, rgba(10,10,10,.7) 75%, #0a0a0a 98%); }
+  .learn li{ display:flex; gap:12px; padding:10px 0; font-size:15.5px; line-height:1.5; color:var(--ink); }
+  .learn li + li{ border-top:1px solid var(--hair); }
+  .learn svg{ flex:none; width:18px; height:18px; margin-top:2px; color:var(--accent-ink); }
+
+  /* ---------- ARCHETYPE MAP (4 modes × 2 energies) ---------- */
+  .map{ display:grid; grid-template-columns:44px 1fr 1fr; gap:6px; }
+  @media (min-width:420px){ .map{ grid-template-columns:62px 1fr 1fr; gap:8px; } }
+  .map .h{ font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); text-align:center; padding:0 0 2px; }
+  .map .rl{ display:flex; align-items:center; font-size:12.5px; font-weight:600; color:var(--mute); }
+  .map .c{ min-width:0; border-radius:12px; padding:9px 9px; background:rgba(255,255,255,.045); border:1px solid var(--hair); }
+  .map .c b{ display:block; font-family:var(--display); font-weight:500; font-size:13.5px; letter-spacing:-.01em; line-height:1.2; color:var(--ink); }
+  @media (min-width:420px){ .map .c{ padding:9px 11px; } .map .c b{ font-size:15px; } }
+  .map .c span{ display:block; font-size:11.5px; line-height:1.3; color:var(--dim); margin-top:2px; }
+  .map .c.me{ background:var(--accent); border-color:var(--accent); box-shadow:0 10px 26px -12px rgba(224,145,58,.7); }
+  .map .c.me b{ color:var(--on-accent); }
+  .map .c.me span{ color:rgba(26,18,6,.75); }
+  .map .rl.side{ color:var(--accent-ink); }
+
+  /* ---------- QUESTION SCREEN ---------- */
+  .track{ height:4px; border-radius:4px; background:var(--fill); overflow:hidden; }
+  .track i{ display:block; height:100%; background:var(--grad); transform-origin:left center; transform:scaleX(0); transition:transform .6s var(--ease); }
+  .qtext{ text-wrap:balance; font-family:var(--display); font-size:clamp(27px,4.6vw,40px); font-weight:500; letter-spacing:-.028em; line-height:1.12; }
+  [data-focus]:focus{ outline:none; }
+  .opts{ display:grid; gap:10px; }
+  .opt{ position:relative; display:flex; align-items:center; gap:14px; width:100%; min-height:64px; padding:14px 16px; border-radius:18px;
+        text-align:left; font-size:16px; line-height:1.4; color:var(--ink); background:rgba(255,255,255,.045); border:1px solid var(--hair);
+        box-shadow:var(--lift-1); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .4s var(--spring); }
+  .opt::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:linear-gradient(100deg, rgba(224,145,58,.14), rgba(224,145,58,.02) 70%); opacity:0; transition:opacity .25s ease; }
+  @media (hover:hover){
+    .opt:hover{ transform:translateY(-2px); border-color:rgba(224,145,58,.42); }
+    .opt:hover::before{ opacity:1; }
+  }
+  .opt:active{ transform:scale(.985); }
+  .opt:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+  .opt .k{ position:relative; flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+        font-size:13px; font-weight:700; background:var(--fill); color:var(--mute); }
+  .opt .t{ position:relative; }
+  .opt.on{ border-color:var(--accent); background:var(--accent-soft); }
+  .opt.on::before{ opacity:1; }
+  .opt.on .k{ background:var(--accent); color:var(--on-accent); }
+  @media (min-width:768px){ .opt{ min-height:68px; padding:16px 20px; font-size:17px; } }
+
+  /* ---------- FORM ---------- */
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-size:13.5px; font-weight:500; color:var(--mute); margin-bottom:6px; }
+  .field input{ width:100%; min-height:52px; padding:0 15px; font-size:16px; color:var(--ink); background:rgba(255,255,255,.06);
+        border:1px solid transparent; border-radius:14px; }
+  .field input::placeholder{ color:var(--dim); }
+  .field input:hover{ border-color:var(--hair); }
+  .field input:focus{ outline:none; background:rgba(255,255,255,.08); border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+  .field-error{ display:none; color:var(--red); font-size:12.5px; margin-top:6px; }
+  .field.invalid input{ border-color:var(--red); }
+  .field.invalid .field-error{ display:block; }
+
+  /* ---------- RESULT ---------- */
+  .mix li{ display:grid; grid-template-columns:34px 1fr; gap:14px; padding:18px 0; border-top:1px solid var(--hair); }
+  .mix li:first-child{ border-top:0; padding-top:4px; }
+  .mix .n{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-family:var(--display); font-weight:500; font-size:15px;
+           background:var(--accent-soft); color:var(--accent-ink); }
+  .mix .post{ margin-top:4px; font-size:15px; line-height:1.6; color:var(--mute); }
+  .mix .post b{ color:var(--ink); font-weight:500; }
+  .why li{ display:flex; gap:12px; padding:10px 0; font-size:15px; line-height:1.55; color:var(--ink); }
+  .why li + li{ border-top:1px solid var(--hair); }
+  .why svg{ flex:none; width:18px; height:18px; margin-top:2px; color:var(--accent-ink); }
+  .start-box{ border-radius:16px; padding:16px 18px; background:rgba(255,255,255,.04); border:1px solid var(--hair); }
+  .tri-ic{ display:grid; place-items:center; width:40px; height:40px; border-radius:12px; color:var(--accent-ink);
+    background:linear-gradient(180deg, rgba(224,145,58,.22), rgba(224,145,58,.07)); border:1px solid rgba(224,145,58,.26); }
+  .tri-ic svg{ width:19px; height:19px; }
+
+  /* ---------- SAVE-IMAGE SHEET ---------- */
+  .sheet{ position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:16px; }
+  .sheet-bg{ position:absolute; inset:0; background:rgba(0,0,0,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); opacity:0; transition:opacity .3s ease; }
+  .sheet-box{ position:relative; width:min(420px,100%); max-height:calc(100dvh - 32px); overflow:auto; padding:20px; border-radius:var(--r);
+    background:#161412; border:1px solid var(--hair); box-shadow:0 40px 100px -30px rgba(0,0,0,.9);
+    opacity:0; transform:translateY(14px) scale(.98); transition:opacity .3s ease, transform .45s var(--spring); }
+  .sheet.open .sheet-bg{ opacity:1; }
+  .sheet.open .sheet-box{ opacity:1; transform:none; }
+  .sheet-box img{ display:block; width:100%; max-height:58dvh; object-fit:contain; border-radius:14px; background:#000; }
+  .sheet-x{ position:absolute; top:12px; right:12px; z-index:1; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:14px;
+    color:var(--ink); background:rgba(10,10,10,.7); border:1px solid var(--hair); cursor:pointer; transition:transform .3s var(--spring), opacity .2s ease; }
+  .sheet-x:hover{ background:rgba(40,36,32,.9); }
+  .sheet-x:active{ transform:scale(.92); }
+  .sheet-x:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  body.locked{ overflow:hidden; }
+
+  /* ---------- MOTION: transform and opacity only ---------- */
+  .enter{ animation:enter .6s var(--ease) both; }
+  .enter-d1{ animation-delay:.05s; } .enter-d2{ animation-delay:.1s; } .enter-d3{ animation-delay:.15s; } .enter-d4{ animation-delay:.2s; }
+  @keyframes enter{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="nav">
+  <nav class="wrap h-[60px] flex items-center justify-between gap-6" aria-label="Site">
+    <a href="index.html" class="logo-link" aria-label="Win Media Studios home">
+      <img src="assets/brand/logo-white.png" alt="Win Media Studios" class="h-[24px] w-auto block" width="65" height="24" />
+    </a>
+    <a href="index.html" class="nav-link">winmediastudios.com</a>
+  </nav>
+</header>
+
+<main id="quiz">
+
+<!-- ============ INTRO ============ -->
+<section id="s-intro" class="screen">
+  <div class="hero-x">
+    <div class="hero-bg" aria-hidden="true"><img src="assets/hero-bg.jpg" alt="" /></div>
+    <div class="wrap pt-10 md:pt-20 pb-16 md:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="chip-glass enter"><span class="dotb" aria-hidden="true"></span>Creator Archetype quiz · 2 minutes</div>
+          <h1 class="t-hero mt-6 enter enter-d1" tabindex="-1" data-focus><span class="soft">There are 8 kinds of creator.</span><br />Most people copy <span class="hl">the wrong one.</span></h1>
+          <p class="lead mt-5 max-w-[560px] enter enter-d2">Eight quick questions. Find your creator type, the famous creators you're most like, and the content that suits you, so you stop forcing someone else's style.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 enter enter-d3">
+            <button type="button" class="btn btn-primary" id="startBtn">Start the quiz <span class="arrow" aria-hidden="true">→</span></button>
+            <span class="hint">Free · 8 questions · about 2 minutes</span>
+          </div>
+          <ul class="learn mt-10 max-w-[520px] enter enter-d4" aria-label="What you'll find out">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your creator archetype, and your side</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The famous creators you're most like, and who not to copy</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Three content formats that suit you, with a first post for each</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The one way to work with us that fits where you are</span></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-5 enter enter-d3">
+          <div class="card glow float card-pad" style="background:var(--glow), rgba(20,18,16,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);">
+            <div class="eyebrow">The 8 archetypes</div>
+            <p class="hint mt-1">How you create, and how you come across.</p>
+            <div class="map mt-4" id="introMap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section id="s-quiz" class="screen" hidden>
+  <div class="wrap max-w-[760px] pt-8 md:pt-14 pb-20">
+    <div class="flex items-center justify-between gap-4 text-[13px]">
+      <span class="eyebrow" id="qPart">Part 1 · How you create</span>
+      <span class="hint" id="qCount" aria-live="polite">1 of 8</span>
+    </div>
+    <div class="track mt-3" aria-hidden="true"><i id="qFill"></i></div>
+    <div id="qBody" class="mt-8 md:mt-12">
+      <h2 class="qtext" id="qText" tabindex="-1" data-focus></h2>
+      <div class="opts mt-7 md:mt-9" id="qOpts" role="group" aria-labelledby="qText"></div>
+    </div>
+    <div class="mt-6 flex items-center justify-between gap-4">
+      <button type="button" class="text-btn" id="qBack">← Back</button>
+      <span class="hint hidden md:inline">Tip: press 1–4 to answer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAILS (unlocks the full result) ============ -->
+<section id="s-gate" class="screen" hidden>
+  <div class="wrap max-w-[620px] pt-8 md:pt-14 pb-20">
+    <div class="card glow float card-pad md:!p-10">
+      <div class="eyebrow">Your creator archetype</div>
+      <h2 class="t-hero mt-3" tabindex="-1" data-focus>You're <span class="hl" id="gName">The Confidant</span>.</h2>
+      <p class="mt-2"><span class="pill pill-accent" id="gSide">with a Teacher side</span></p>
+      <p class="t-section mt-5" id="gHead"></p>
+      <p class="body mt-4">Your full result is ready: the creators you're most like, who not to copy, your three best formats with a first post for each, and the way to work with us that fits you.</p>
+
+      <form id="gateForm" class="mt-7" novalidate>
+        <div class="field">
+          <label for="fName">Name</label>
+          <input type="text" id="fName" name="name" autocomplete="name" placeholder="Your full name" required />
+          <div class="field-error">Please enter your name.</div>
+        </div>
+        <div class="field">
+          <label for="fPhone">WhatsApp number</label>
+          <input type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+65 0000 0000" required />
+          <div class="field-error">Please enter your WhatsApp number.</div>
+        </div>
+        <div class="field">
+          <label for="fEmail">Email</label>
+          <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@company.com" required />
+          <div class="field-error">Please enter a valid email.</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-wide mt-3">Show my full result <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="hint mt-4 text-center">We'll show your result straight away. We may WhatsApp you once to see if you have any questions. No spam.</p>
+      </form>
+    </div>
+    <div class="mt-5 text-center"><button type="button" class="text-btn" id="gBack">← Change my answers</button></div>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="s-result" class="screen" hidden>
+  <div class="wrap pt-8 md:pt-14 pb-20">
+
+    <!-- Who you are -->
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-7">
+        <div class="eyebrow" id="rHello">Your creator archetype</div>
+        <h1 class="t-hero mt-3" id="rName" tabindex="-1" data-focus>The Confidant</h1>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="pill pill-accent" id="rSide">with a Teacher side</span>
+          <span class="pill pill-grey" id="rMode">Talk</span>
+          <span class="pill pill-grey" id="rEnergy">Steady</span>
+        </div>
+        <p class="mt-5 text-[15px] text-[var(--mute)]">Like <span class="text-[var(--ink)] font-semibold" id="rLike"></span></p>
+        <p class="t-large mt-6" id="rHead"></p>
+        <p class="lead mt-4 max-w-[60ch]" id="rAbout"></p>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="card card-pad">
+          <div class="eyebrow">Where you sit</div>
+          <div class="map mt-4" id="resultMap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strength, blind spot, don't copy -->
+    <div class="grid md:grid-cols-3 gap-4 mt-12">
+      <div class="card card-pad">
+        <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+        <h3 class="t-card mt-4">Your strength</h3>
+        <p class="body mt-2" id="rStrength"></p>
+      </div>
+      <div class="card card-pad">
+        <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg></span>
+        <h3 class="t-card mt-4">Your blind spot</h3>
+        <p class="body mt-2" id="rBlind"></p>
+      </div>
+      <div class="card card-pad">
+        <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></span>
+        <h3 class="t-card mt-4" id="rDontTitle">Don't copy</h3>
+        <p class="body mt-2" id="rDont"></p>
+        <p class="hint mt-3" id="rDontLike"></p>
+      </div>
+    </div>
+
+    <!-- Content mix and question -->
+    <div class="grid lg:grid-cols-12 gap-4 mt-4">
+      <div class="lg:col-span-7 card card-pad md:!p-8">
+        <div class="eyebrow">Your content mix</div>
+        <h2 class="t-section mt-2">Three formats that suit you</h2>
+        <ol class="mix mt-5" id="rMix"></ol>
+      </div>
+      <div class="lg:col-span-5 card glow card-pad md:!p-8 flex flex-col">
+        <div class="eyebrow">Before you post, ask</div>
+        <p class="t-large mt-3" id="rAsk"></p>
+        <p class="body mt-auto pt-8" id="rSideText"></p>
+      </div>
+    </div>
+
+    <!-- The recommendation -->
+    <div class="mt-16 md:mt-20">
+      <div class="eyebrow">The way to work with us that fits you</div>
+      <div class="card glow float card-pad md:!p-10 mt-4 grid lg:grid-cols-12 gap-8 lg:gap-10">
+        <div class="lg:col-span-7">
+          <span class="pill pill-accent" id="oKicker">Coaching</span>
+          <h2 class="t-large mt-4" id="oTitle"></h2>
+          <p class="body mt-4 !text-[16px]" id="oGet"></p>
+          <div class="start-box mt-6">
+            <div class="eyebrow !text-[11.5px]">Where we'd start</div>
+            <p class="mt-1.5 text-[15.5px] leading-[1.6]" id="oStart"></p>
+          </div>
+          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a class="btn btn-primary" id="oMain" href="#"><span id="oMainLabel">Book a call</span> <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="lnk text-[15px] font-semibold" id="oSmall" href="#"></a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <h3 class="t-card">Why we picked this for you</h3>
+          <ul class="why mt-3" id="oWhy"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Share and next -->
+    <div class="mt-10 card card-pad flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div class="md:max-w-[40ch]">
+        <h3 class="t-card">Share your type</h3>
+        <p class="body mt-1">Save your result as an image for your story, and see what your friends get.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 md:flex-none">
+        <button type="button" class="btn btn-ghost" id="saveBtn">Save for your story</button>
+        <a class="btn btn-ghost" id="waBtn" href="https://wa.me/6582644989" target="_blank" rel="noopener">Questions? WhatsApp us</a>
+      </div>
+    </div>
+    <div class="mt-6 text-center"><button type="button" class="text-btn" id="retake">Take the quiz again</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-[var(--hair)]">
+  <div class="wrap py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 hint">
+    <span>© <span id="year">2026</span> Win Media Studios · Singapore</span>
+    <span class="flex flex-wrap gap-x-5 gap-y-1">
+      <a href="index.html#services" class="nav-link !text-[13px]">Done for you</a>
+      <a href="coaching.html" class="nav-link !text-[13px]">Coaching</a>
+      <a href="studio.html" class="nav-link !text-[13px]">Studio hire</a>
+      <a href="https://wa.me/6582644989" target="_blank" rel="noopener" class="nav-link !text-[13px]">WhatsApp +65 8264 4989</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Save-image sheet (used where the phone's share sheet isn't available) -->
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-box">
+    <button class="sheet-x" type="button" data-close aria-label="Close">✕</button>
+    <img id="sheetImg" alt="Your creator archetype card" />
+    <h3 id="sheetTitle" class="t-card mt-4">Your result card</h3>
+    <p class="body mt-1">On your phone, press and hold the image to save it, then add it to your story.</p>
+    <a id="sheetDl" class="btn btn-primary btn-wide mt-4" download="my-creator-archetype.png" href="#">Download image</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Content ---------- */
+  const MODES = {
+    talk:  { label: 'Talk',  side: 'Talker'  },
+    write: { label: 'Write', side: 'Writer'  },
+    show:  { label: 'Show',  side: 'Visual'  },
+    teach: { label: 'Teach', side: 'Teacher' }
+  };
+  const MODE_ORDER = ['talk', 'write', 'show', 'teach'];
+  const ENERGY = { spark: 'Spark', steady: 'Steady' };
+
+  const ARCH = {
+    talk_spark: {
+      name: 'The Host', like: ['Kevin Hart', 'Ryan Reynolds', 'Jimmy Fallon'],
+      head: 'You light up the room, and the camera.',
+      about: 'You think out loud and people enjoy watching you do it. Your energy is the hook. People stay because you\'re fun to be around.',
+      strength: 'Attention. You can make a dry subject entertaining and keep people watching to the end.',
+      blind: 'Performance over point. People remember you were funny, not what you do or why they\'d hire you.',
+      dont: 'Slowing right down to sound serious drains the energy people came for.',
+      formats: [
+        ['Talking head with fast cuts', '3 things clients always say to me, and what they really mean'],
+        ['Reacting to your industry', 'Reacting to the worst advice in [your field]'],
+        ['Interviews', 'Asking strangers what they think a [your job] does']
+      ],
+      ask: 'What should they remember after they stop laughing?',
+      start: 'Quick-fire videos on your clients\' most common questions, with the energy you bring to a room.'
+    },
+    talk_steady: {
+      name: 'The Confidant', like: ['Oprah Winfrey', 'Steven Bartlett'],
+      head: 'People tell you things they\'ve never told anyone.',
+      about: 'You\'re calm, warm and easy to trust. On camera you feel like one person talking to another, not a show.',
+      strength: 'Trust. People feel they know you before they meet you, so a first meeting feels like a second one.',
+      blind: 'Too low-key. You\'re so gentle with your message that people aren\'t sure what you do or how to start with you.',
+      dont: 'Forcing big energy makes you look like you\'re performing, and that\'s the one thing you\'re not.',
+      formats: [
+        ['Talking head, to one person', 'What I tell every client in our first meeting'],
+        ['Storytelling', 'The client who changed how I work'],
+        ['Sit-down conversations or a podcast', 'A real conversation with a client about [topic]']
+      ],
+      ask: 'Who exactly am I talking to in this video?',
+      start: 'A sit-down conversation series, filmed like you\'re talking to one client.'
+    },
+    write_spark: {
+      name: 'The Commentator', like: ['Scott Galloway', 'Codie Sanchez', 'Simon Cowell'],
+      head: 'You say what everyone\'s thinking, first.',
+      about: 'You have opinions and the words to land them. You notice what\'s wrong in your industry and you\'re not afraid to say it.',
+      strength: 'A point of view. Clear, strong takes are why people follow someone, and you have them.',
+      blind: 'Hot takes without proof. Edge with no examples reads as negativity, and people trust what you\'re for more than what you\'re against.',
+      dont: 'Softening every line until it\'s safe takes away the thing people come to you for.',
+      formats: [
+        ['Myth-buster to camera', 'Unpopular opinion: [common advice] is wrong'],
+        ['Commentary on news', 'What this headline means for you'],
+        ['Bold text hooks and carousels', 'Stop doing [this]. Do this instead.']
+      ],
+      ask: 'What am I for, not just against?',
+      start: 'A weekly take on what your industry gets wrong, backed with real examples.'
+    },
+    write_steady: {
+      name: 'The Narrator', like: ['Simon Sinek', 'Naval Ravikant'],
+      head: 'You put into words what people only feel.',
+      about: 'You think before you speak, and it shows. One line from you can stay with someone all day.',
+      strength: 'Depth. You can name what your client is feeling better than they can, and that makes them feel understood.',
+      blind: 'Perfectionism. Good ideas sit in drafts, and writing becomes a place to hide from the camera.',
+      dont: 'Picking fights for reach will feel fake to you and to your audience.',
+      formats: [
+        ['7-second videos: B-roll with one line of text', 'The thing nobody tells you about [topic]'],
+        ['Voiceover over B-roll', 'Your best paragraph, read slowly over footage of your work'],
+        ['Carousels', '5 things I wish I\'d known before [milestone]']
+      ],
+      ask: 'What does my audience feel that nobody has put into words?',
+      start: 'Your best lines turned into 7-second text videos and carousels, plus short voiceovers.'
+    },
+    show_spark: {
+      name: 'The Director', like: ['Casey Neistat', 'MrBeast', 'Peter McKinnon'],
+      head: 'You think in shots.',
+      about: 'Before you\'ve said a word, you\'ve pictured how it should look. You love making something people can\'t scroll past.',
+      strength: 'Stopping power. Your visuals win attention most people in your field have to beg for.',
+      blind: 'Production over message. Big ideas take weeks, so you post rarely, and people remember the look more than the point.',
+      dont: 'Slow, quiet visuals will bore you, and your audience will feel it.',
+      formats: [
+        ['Before and after', 'This client\'s [space, brand or plan]: before and after'],
+        ['Behind the scenes', 'What a day on a shoot really looks like'],
+        ['Fast-cut visual stories', '60 seconds of [your process], start to finish']
+      ],
+      ask: 'With the sound off, does the point still land?',
+      start: 'A few signature pieces with a strong look, and quicker posts in between so you post often.'
+    },
+    show_steady: {
+      name: 'The Curator', like: ['Matt D\'Avella', 'Marie Kondo'],
+      head: 'Your feed has a mood.',
+      about: 'You notice light, colour and detail. Your work is calm, considered and recognisable at a glance.',
+      strength: 'Taste. A consistent look makes people trust you before they read a word.',
+      blind: 'Beauty that buries the message. Everything looks lovely and nobody\'s sure what you do.',
+      dont: 'Chasing big, loud production will wear you out and blur your style.',
+      formats: [
+        ['Calm B-roll with one line of text', 'A quiet morning before a client meeting'],
+        ['Photo carousels and story sets', 'Inside my week, in 8 photos'],
+        ['A slow day in your work', 'How I prepare for [your work]']
+      ],
+      ask: 'What should they understand, not just feel?',
+      start: 'One consistent visual style, with calm B-roll and photo carousels.'
+    },
+    teach_spark: {
+      name: 'The Coach', like: ['Mel Robbins', 'Tony Robbins', 'Alex Hormozi'],
+      head: 'You make people want to act now.',
+      about: 'You explain things with energy and push people to do something about it. People leave your videos fired up.',
+      strength: 'Momentum. You turn advice into action, which is what most people need.',
+      blind: 'Hype without depth. Big energy with thin detail feels like a pep talk people forget by dinner.',
+      dont: 'Long, careful explanations will slow you down and lose your spark.',
+      formats: [
+        ['Myth-busters', '3 myths about [topic] that are costing you'],
+        ['Lists', 'Do these 3 things before [big decision]'],
+        ['Live Q&A', 'Ask me anything about [topic]']
+      ],
+      ask: 'What should they do in the next 24 hours?',
+      start: 'A myth-buster and list series that gets people to act.'
+    },
+    teach_steady: {
+      name: 'The Professor', like: ['Ali Abdaal', 'Andrew Huberman'],
+      head: 'You make the confusing parts clear.',
+      about: 'When someone\'s lost in the jargon, you slow down and break it into steps. People don\'t just like you, they trust you.',
+      strength: 'Clarity. You make complicated things simple without making anyone feel stupid.',
+      blind: 'Over-teaching. All facts and no face earns respect, but people choose the person they feel they know.',
+      dont: 'Hype on top of good teaching makes it feel like a sales pitch.',
+      formats: [
+        ['Plain-English explainers', '[This] vs [that], in plain English'],
+        ['Step-by-step carousels', 'How [process] works, in 6 slides'],
+        ['Real client questions', 'The question every new client asks me']
+      ],
+      ask: 'What should they finally understand, and why should they care?',
+      start: 'A plain-English series answering the questions your clients always ask.'
+    }
+  };
+
+  const SIDES = {
+    talk:  { text: 'You\'re good out loud too. Put your face on your best ideas, one talking-to-camera video a week.',
+             fmt: 'Talking head', post: 'Your best idea from this week, said straight to camera in under a minute' },
+    write: { text: 'You can write, too. Turn your best lines into hooks, captions and voiceovers.',
+             fmt: 'Voiceover over B-roll', post: 'One thing I wish every client knew, said over footage of my work' },
+    show:  { text: 'You\'ve got an eye, too. Give your content one consistent look and film B-roll of your real work.',
+             fmt: 'Before and after, with B-roll of your work', post: 'A piece of my work: before and after' },
+    teach: { text: 'You can explain, too. Turn what you know into step-by-step carousels and list videos.',
+             fmt: 'Step-by-step carousel', post: 'How [what you do] works, in 6 slides' }
+  };
+
+  const OFFERS = {
+    dfy: {
+      short: 'Done for you', kicker: 'Done for you',
+      title: 'Hand us your content.',
+      get: 'We work out your message, film you once or twice a month, then edit, post and put ads behind what works. The only thing on your plate is showing up.',
+      main: ['Book a discovery call', 'index.html#call-done-for-you'],
+      small: ['See client results →', 'index.html#results']
+    },
+    coach: {
+      short: 'Coaching', kicker: 'Coaching · done with you',
+      title: 'Learn to make your own, with Raymond in your corner.',
+      get: 'A 1:1 call every week in month one, then two calls a month. WhatsApp feedback on your scripts and videos in between. S$3,000 for 3 months, paid upfront.',
+      main: ['Book a free call about coaching', 'index.html#call-coaching'],
+      small: ['See how coaching works →', 'coaching.html']
+    },
+    studio: {
+      short: 'Studio hire', kicker: 'Studio hire',
+      title: 'Book the studio. Our crew runs the rest.',
+      get: 'Three lit sets in Kallang, with cameras and sound run by our crew. $250 for the 1st hour, then $220/hr after. Studio time covers filming and raw footage; editing is priced separately.',
+      main: ['See times and book', 'studio.html#book'],
+      small: ['See the studio →', 'studio.html']
+    }
+  };
+
+  // m = mode vote, e/p = energy points, stage / need = what you need
+  const Q = [
+    { part: 1, q: 'When you\'ve got an idea to share, what do you do first?', o: [
+      ['Talk it through with someone, straight away.', { m: 'talk' }],
+      ['Write it down and work out what I really think.', { m: 'write' }],
+      ['Picture how it should look.', { m: 'show' }],
+      ['Break it into steps so people get it.', { m: 'teach' }] ] },
+    { part: 1, q: 'How do you come across when you\'re excited about something?', o: [
+      ['Big and animated. My voice and hands go up.', { e: 'spark', p: 2 }],
+      ['Quick and playful. I talk fast and joke around.', { e: 'spark', p: 1 }],
+      ['Warm and steady. I lean in and slow down.', { e: 'steady', p: 1 }],
+      ['Calm and precise. I choose every word.', { e: 'steady', p: 2 }] ] },
+    { part: 1, q: 'What do people usually come to you for?', o: [
+      ['“You\'re so easy to talk to.”', { m: 'talk' }],
+      ['“You said exactly what I was thinking.”', { m: 'write' }],
+      ['“How do you make everything look so good?”', { m: 'show' }],
+      ['“Now I finally get it.”', { m: 'teach' }] ] },
+    { part: 1, q: 'What usually stops you posting?', o: [
+      ['I have ideas, but I\'m not consistent.', { m: 'talk' }],
+      ['I overthink the words and never hit post.', { m: 'write' }],
+      ['I wait until it looks perfect.', { m: 'show' }],
+      ['I worry it\'ll come across too dry.', { m: 'teach' }] ] },
+    { part: 1, q: 'Which compliment would mean more to you?', o: [
+      ['“You light up every room.”', { e: 'spark', p: 1 }],
+      ['“You make people feel at ease.”', { e: 'steady', p: 1 }] ] },
+    { part: 1, q: 'Which would you rather make this week?', o: [
+      ['A video of me talking to camera.', { m: 'talk' }],
+      ['A short video of text over clips, or a carousel.', { m: 'write' }],
+      ['A beautifully shot short film.', { m: 'show' }],
+      ['A step-by-step explainer.', { m: 'teach' }] ] },
+    { part: 2, q: 'Where\'s your business right now?', o: [
+      ['Established. It brings in clients steadily.', { stage: 'est' }],
+      ['Growing. I have clients and want more people to know me.', { stage: 'grow' }],
+      ['Just starting out, or still shaping my offer.', { stage: 'start' }] ] },
+    { part: 2, q: 'What would help you most right now?', o: [
+      ['A team to plan, film, edit and post for me. I\'ll just show up.', { need: 'dfy' }],
+      ['Someone to show me what to post and how, so I can do it myself.', { need: 'coach' }],
+      ['A proper studio and crew when I\'ve got something to record.', { need: 'studio' }],
+      ['Honestly, I\'m not sure yet.', { need: 'unsure' }] ] }
+  ];
+
+  /* ---------- Lead Tracker (same endpoint and guard as index.html; the script itself is not changed) ---------- */
+  const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxHT6z8J7NA90MC_ejnlDq-Mvu7YkEK-Ag5TX404xtifSW_Eq1_YdyP6yMFcmPuJihIsA/exec';
+  const WHATSAPP = '6582644989';
+  // Google Sheets treats text starting with = + - @ as a formula, so those values get a leading apostrophe.
+  const sheetSafe = o => Object.fromEntries(Object.entries(o).map(([k, v]) =>
+    [k, (typeof v === 'string' && /^[=+\-@]/.test(v)) ? '\'' + v : v]));
+  function sendLead(payload) {
+    fetch(SHEETS_ENDPOINT, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(sheetSafe(payload))
+    }).catch(function () {});
+  }
+
+  /* ---------- Storage (all optional: the quiz works without it) ---------- */
+  const store = {
+    get(area, key) { try { return JSON.parse(window[area].getItem(key) || 'null'); } catch (_) { return null; } },
+    set(area, key, val) { try { window[area].setItem(key, JSON.stringify(val)); } catch (_) {} }
+  };
+  const QUIZ_KEY = 'wms_quiz';   // this visit's answers (sessionStorage)
+  const LEAD_KEY = 'wms_lead';   // name, phone, email; index.html uses it to pre-fill the call form (localStorage)
+
+  /* ---------- Where the visitor came from ---------- */
+  const source = (function () {
+    const saved = store.get('sessionStorage', 'wms_src');
+    if (saved) return saved;
+    const p = new URLSearchParams(location.search);
+    let s = p.get('utm_source') || p.get('src') || '';
+    if (!s && document.referrer) {
+      try {
+        const h = new URL(document.referrer).hostname;
+        s = (h === location.hostname || /winmediastudios\.com$/.test(h)) ? 'website' : h.replace(/^www\./, '');
+      } catch (_) {}
+    }
+    s = (s || 'direct').slice(0, 40);
+    store.set('sessionStorage', 'wms_src', s);
+    return s;
+  })();
+
+  /* ---------- State ---------- */
+  const saved = store.get('sessionStorage', QUIZ_KEY);
+  const state = {
+    i: 0,
+    answers: (saved && Array.isArray(saved.answers) && saved.answers.length === Q.length) ? saved.answers : new Array(Q.length).fill(null),
+    unlocked: !!(saved && saved.unlocked)
+  };
+  const save = () => store.set('sessionStorage', QUIZ_KEY, { answers: state.answers, unlocked: state.unlocked });
+  const pick = i => Q[i].o[state.answers[i]][1];
+  const complete = () => state.answers.every(a => a !== null);
+
+  /* ---------- Scoring ---------- */
+  function compute() {
+    const votes = { talk: 0, write: 0, show: 0, teach: 0 };
+    [0, 2, 3, 5].forEach(i => { votes[pick(i).m]++; });
+    // Tie-break: the mode picked in Q3, then Q6, then Q1, then Q4.
+    const prio = [2, 5, 0, 3].map(i => pick(i).m);
+    const rankOf = m => { const x = prio.indexOf(m); return x === -1 ? 9 + MODE_ORDER.indexOf(m) : x; };
+    const ranked = MODE_ORDER.slice().sort((a, b) => (votes[b] - votes[a]) || (rankOf(a) - rankOf(b)));
+    const mode = ranked[0];
+    const side = votes[ranked[1]] > 0 ? ranked[1] : null;
+
+    let spark = 0, steady = 0;
+    [1, 4].forEach(i => { const o = pick(i); if (o.e === 'spark') spark += o.p; else steady += o.p; });
+    const energy = spark > steady ? 'spark' : steady > spark ? 'steady' : pick(4).e;
+
+    const key = mode + '_' + energy;
+    const stage = pick(6).stage, need = pick(7).need;
+    let offer, heldBack = false;
+    if (need === 'studio') offer = 'studio';
+    else if (need === 'coach') offer = 'coach';
+    else if (need === 'dfy') { if (stage === 'start') { offer = 'coach'; heldBack = true; } else offer = 'dfy'; }
+    else offer = (stage === 'est') ? 'dfy' : 'coach';
+
+    return { key, a: ARCH[key], mode, side, energy, stage, need, offer, heldBack };
+  }
+
+  function reasons(r) {
+    const out = [];
+    const stageLine = { est: 'Your business already brings in clients steadily.', grow: 'You have clients and want more people to know you.' };
+    if (r.offer === 'dfy') {
+      if (stageLine[r.stage]) out.push(stageLine[r.stage]);
+      out.push(r.need === 'dfy'
+        ? 'You\'d rather hand it to a team and just show up.'
+        : 'You\'re not sure yet. With an established business, a team running it for you is the simplest way to start.');
+      out.push('Your content gets built around how you naturally come across, as ' + r.a.name + '.');
+    } else if (r.offer === 'coach') {
+      if (r.heldBack) out.push('Done for you works best once your offer is set, so we\'d start with coaching.');
+      if (r.need === 'coach') out.push('You want to learn what to post and how, so you can do it yourself.');
+      if (r.need === 'unsure') out.push('You\'re not sure yet, so we\'d start by showing you what works for your type.');
+      if (r.stage === 'grow') out.push(stageLine.grow);
+      else if (r.stage === 'start') out.push('You\'re just starting out, a good time to learn to make your own.');
+      else if (r.stage === 'est') out.push(stageLine.est);
+    } else {
+      out.push('You want a proper studio and crew when you\'ve got something to record.');
+      out.push(r.mode === 'talk'
+        ? 'As ' + r.a.name + ', sit-down conversations and podcasts suit you.'
+        : 'Our crew runs the cameras and sound, so you can focus on what you\'re saying.');
+      if (stageLine[r.stage]) out.push(stageLine[r.stage]);
+    }
+    return out.slice(0, 3);
+  }
+
+  const listJoin = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+  const sideLabel = r => r.side ? 'with a ' + MODES[r.side].side + ' side' : 'Pure ' + r.a.name.replace(/^The /, '');
+
+  /* ---------- Screens ---------- */
+  const $ = s => document.querySelector(s);
+  const screens = Array.from(document.querySelectorAll('.screen'));
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(id) {
+    screens.forEach(s => { s.hidden = (s.id !== id); });
+    const el = document.getElementById(id);
+    el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
+    window.scrollTo(0, 0);
+    const f = el.querySelector('[data-focus]');
+    if (f && id !== 's-intro') f.focus({ preventScroll: true });
+  }
+
+  /* ---------- Archetype map ---------- */
+  function renderMap(el, me, sideMode) {
+    const cells = ['<span></span><span class="h">Spark</span><span class="h">Steady</span>'];
+    MODE_ORDER.forEach(m => {
+      cells.push('<span class="rl' + (m === sideMode ? ' side' : '') + '">' + MODES[m].label + '</span>');
+      ['spark', 'steady'].forEach(e => {
+        const k = m + '_' + e, a = ARCH[k];
+        cells.push('<div class="c' + (k === me ? ' me' : '') + '"' + (k === me ? ' aria-current="true"' : '') + '><b>' +
+          a.name.replace(/^The /, '') + '</b><span>' + a.like[0] + '</span></div>');
+      });
+    });
+    el.innerHTML = cells.join('');
+  }
+  renderMap($('#introMap'), null, null);
+
+  /* ---------- Questions ---------- */
+  const qText = $('#qText'), qOpts = $('#qOpts'), qBody = $('#qBody');
+  let advancing = false;
+
+  function renderQ() {
+    const q = Q[state.i];
+    $('#qPart').textContent = q.part === 1 ? 'Part 1 · How you create' : 'Part 2 · What you need';
+    $('#qCount').textContent = 'Question ' + (state.i + 1) + ' of ' + Q.length;
+    $('#qFill').style.transform = 'scaleX(' + ((state.i + 1) / Q.length) + ')';
+    qText.textContent = q.q;
+    qOpts.innerHTML = '';
+    q.o.forEach((o, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt enter' + (state.answers[state.i] === idx ? ' on' : '');
+      b.style.animationDelay = (60 + idx * 45) + 'ms';
+      b.setAttribute('aria-pressed', state.answers[state.i] === idx ? 'true' : 'false');
+      b.innerHTML = '<span class="k" aria-hidden="true">' + (idx + 1) + '</span><span class="t"></span>';
+      b.querySelector('.t').textContent = o[0];
+      b.addEventListener('click', () => choose(idx));
+      qOpts.appendChild(b);
+    });
+    $('#qBack').textContent = state.i === 0 ? '← Back to start' : '← Back';
+    qText.classList.remove('enter'); void qText.offsetWidth; qText.classList.add('enter');
+  }
+
+  function choose(idx) {
+    if (advancing) return;
+    state.answers[state.i] = idx; save();
+    qOpts.querySelectorAll('.opt').forEach((b, n) => { b.classList.toggle('on', n === idx); b.setAttribute('aria-pressed', n === idx ? 'true' : 'false'); });
+    advancing = true;
+    setTimeout(() => {
+      advancing = false;
+      if (state.i < Q.length - 1) { state.i++; renderQ(); qText.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+      else goGate();
+    }, reduce ? 120 : 280);
+  }
+
+  $('#startBtn').addEventListener('click', () => {
+    const first = state.answers.indexOf(null);
+    state.i = first === -1 ? 0 : first;
+    show('s-quiz'); renderQ(); qText.focus({ preventScroll: true });
+  });
+  $('#qBack').addEventListener('click', () => {
+    if (state.i === 0) { show('s-intro'); return; }
+    state.i--; renderQ(); qText.focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', e => {
+    if ($('#s-quiz').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= Q[state.i].o.length) { e.preventDefault(); choose(n - 1); }
+  });
+
+  /* ---------- Details screen ---------- */
+  const form = $('#gateForm');
+  function goGate() {
+    const r = compute();
+    $('#gName').textContent = r.a.name;
+    $('#gSide').textContent = sideLabel(r);
+    $('#gHead').textContent = r.a.head;
+    const lead = store.get('localStorage', LEAD_KEY);
+    if (lead) {
+      if (!form.fName.value) form.fName.value = lead.name || '';
+      if (!form.fPhone.value) form.fPhone.value = lead.phone || '';
+      if (!form.fEmail.value) form.fEmail.value = lead.email || '';
+    }
+    show('s-gate');
+  }
+  $('#gBack').addEventListener('click', () => { state.i = Q.length - 1; show('s-quiz'); renderQ(); qText.focus({ preventScroll: true }); });
+  form.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => inp.closest('.field').classList.remove('invalid')));
+
+  function validate() {
+    let ok = true;
+    [['fName', v => v.trim().length > 0],
+     ['fPhone', v => v.replace(/\D/g, '').length >= 6],
+     ['fEmail', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())]].forEach(([id, test]) => {
+      const f = document.getElementById(id), valid = test(f.value);
+      f.closest('.field').classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    });
+    return ok;
+  }
+
+  const STAGE_WORD = { est: 'established', grow: 'growing', start: 'starting out' };
+  const NEED_WORD = { dfy: 'wants a team', coach: 'show me how', studio: 'studio and crew', unsure: 'not sure' };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate()) { const bad = form.querySelector('.field.invalid input'); if (bad) bad.focus(); return; }
+    const r = compute();
+    const name = form.fName.value.trim(), phone = form.fPhone.value.trim(), email = form.fEmail.value.trim();
+    store.set('localStorage', LEAD_KEY, { name, phone, email, at: Date.now() });
+
+    const offerShort = OFFERS[r.offer].short;
+    const typeLabel = r.a.name + (r.side ? ' + ' + MODES[r.side].side : ' (pure)');
+    // The live Lead Tracker keeps only its old columns: B "Booking date" (also shown in the WhatsApp alert),
+    // H "Looking for" (commitment), I "Business / Instagram" (revenue), J "Running paid ads" (ads).
+    const lead = {
+      date: 'Creator quiz: ' + offerShort + ', ' + typeLabel,
+      time: '',
+      name, phone, whatsapp: '(same as phone)', email,
+      interest: 'Quiz: ' + offerShort,
+      commitment: 'Quiz: ' + offerShort,
+      revenue: '-',
+      ads: [r.a.name.replace(/^The /, '') + (r.side ? ', ' + MODES[r.side].side + ' side' : ', pure'),
+            ENERGY[r.energy].toLowerCase(), STAGE_WORD[r.stage], NEED_WORD[r.need], 'from: ' + source].join(' · '),
+      source: 'quiz'
+    };
+    // Don't send the same person and result twice (e.g. after a page refresh).
+    const sig = [name, phone, email, r.key, r.side, r.offer].join('|');
+    if (store.get('localStorage', 'wms_quiz_sent') !== sig) {
+      sendLead(lead);
+      store.set('localStorage', 'wms_quiz_sent', sig);
+    }
+    state.unlocked = true; save();
+    renderResult(); show('s-result');
+  });
+
+  /* ---------- Result ---------- */
+  let current = null;
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function renderResult() {
+    const r = compute(); current = r;
+    const a = r.a, opp = ARCH[r.mode + '_' + (r.energy === 'spark' ? 'steady' : 'spark')];
+    const lead = store.get('localStorage', LEAD_KEY);
+    const first = lead && lead.name ? lead.name.trim().split(/\s+/)[0] : '';
+    $('#rHello').textContent = first ? first + ', your creator archetype is' : 'Your creator archetype';
+    $('#rName').textContent = a.name;
+    $('#rSide').textContent = sideLabel(r);
+    $('#rMode').textContent = MODES[r.mode].label;
+    $('#rEnergy').textContent = ENERGY[r.energy];
+    $('#rLike').textContent = listJoin(a.like);
+    $('#rHead').textContent = a.head;
+    $('#rAbout').textContent = a.about;
+    $('#rStrength').textContent = a.strength;
+    $('#rBlind').textContent = a.blind;
+    $('#rDontTitle').textContent = 'Don\'t copy ' + opp.name;
+    $('#rDont').textContent = a.dont;
+    $('#rDontLike').textContent = opp.name + ': ' + listJoin(opp.like) + '. Great at it, just not your style.';
+    $('#rAsk').textContent = a.ask;
+    $('#rSideText').textContent = r.side
+      ? 'Your ' + MODES[r.side].side + ' side: ' + SIDES[r.side].text
+      : 'All your answers pointed the same way. Go all in on your top formats before adding anything else.';
+    renderMap($('#resultMap'), r.key, r.side);
+
+    const mix = r.side
+      ? [a.formats[0], a.formats[1], [SIDES[r.side].fmt, SIDES[r.side].post, true]]
+      : a.formats;
+    $('#rMix').innerHTML = mix.map((f, n) =>
+      '<li><span class="n" aria-hidden="true">' + (n + 1) + '</span><div><div class="t-card">' + esc(f[0]) +
+      (f[2] ? ' <span class="pill pill-grey !text-[11.5px] !py-[2px] ml-1 align-middle">Your side</span>' : '') +
+      '</div><p class="post">First post: <b>“' + esc(f[1]) + '”</b></p></div></li>').join('');
+
+    const o = OFFERS[r.offer];
+    $('#oKicker').textContent = o.kicker;
+    $('#oTitle').textContent = o.title;
+    $('#oGet').textContent = o.get;
+    $('#oStart').textContent = a.start;
+    $('#oMainLabel').textContent = o.main[0];
+    $('#oMain').href = o.main[1];
+    $('#oSmall').textContent = o.small[0];
+    $('#oSmall').href = o.small[1];
+    $('#oWhy').innerHTML = reasons(r).map(t => '<li>' + CHECK + '<span>' + esc(t) + '</span></li>').join('');
+
+    const wa = 'Hi WMS, I took the creator quiz. I\'m ' + a.name + ' (' + sideLabel(r).toLowerCase() + ') and got matched with ' +
+      o.short + '. My question: ';
+    $('#waBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(wa);
+  }
+
+  $('#retake').addEventListener('click', () => {
+    state.answers = new Array(Q.length).fill(null); state.unlocked = false; state.i = 0; save();
+    show('s-quiz'); renderQ(); qText.focus({ preventScroll: true });
+  });
+
+  /* ---------- Story image (1080 × 1920, drawn on the page) ---------- */
+  const sheet = $('#sheet');
+  let lastFocus = null, blobUrl = null;
+
+  function loadImg(src) {
+    return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function wrapText(ctx, text, x, y, maxW, lh) {
+    const words = text.split(' '); let line = '';
+    words.forEach(w => {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; } else line = t;
+    });
+    if (line) { ctx.fillText(line, x, y); y += lh; }
+    return y;
+  }
+
+  async function makeCard(r) {
+    const W = 1080, H = 1920, P = 96;
+    const SANS = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
+    try { await Promise.all([document.fonts.load('500 140px Satoshi'), document.fonts.load('700 40px Satoshi')]); } catch (_) {}
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+    let g = ctx.createRadialGradient(920, 180, 0, 920, 180, 1000);
+    g.addColorStop(0, 'rgba(224,145,58,.34)'); g.addColorStop(1, 'rgba(224,145,58,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(80, 1880, 0, 80, 1880, 800);
+    g.addColorStop(0, 'rgba(224,145,58,.14)'); g.addColorStop(1, 'rgba(224,145,58,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // Instagram covers roughly the top and bottom 250px of a story, so everything sits between them.
+    const logo = await loadImg('assets/brand/logo-white.png');
+    if (logo) ctx.drawImage(logo, P, 250, 56 * logo.width / logo.height, 56);
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#EDB266'; ctx.font = '600 32px ' + SANS;
+    ctx.fillText('MY CREATOR ARCHETYPE', P, 430);
+
+    let size = 150;
+    ctx.font = '500 ' + size + 'px Satoshi, ' + SANS;
+    while (ctx.measureText(r.a.name).width > W - 2 * P && size > 80) { size -= 4; ctx.font = '500 ' + size + 'px Satoshi, ' + SANS; }
+    ctx.fillStyle = '#f6f2ea';
+    ctx.fillText(r.a.name, P, 430 + 24 + size * .9);
+    let y = 430 + 24 + size * .9 + 80;
+
+    ctx.fillStyle = '#EDB266'; ctx.font = '500 52px Satoshi, ' + SANS;
+    ctx.fillText(sideLabel(r), P, y); y += 100;
+
+    ctx.fillStyle = '#f6f2ea'; ctx.font = '500 52px Satoshi, ' + SANS;
+    y = wrapText(ctx, r.a.head, P, y, W - 2 * P, 66) + 20;
+    ctx.fillStyle = '#aaa397'; ctx.font = '400 36px ' + SANS;
+    y = wrapText(ctx, 'Like ' + listJoin(r.a.like), P, y, W - 2 * P, 50);
+
+    // the map
+    const top = Math.max(y + 80, 1100), labW = 150, gap = 12, rowH = 84;
+    const cellW = (W - 2 * P - labW - 2 * gap) / 2;
+    ctx.fillStyle = '#EDB266'; ctx.font = '600 26px ' + SANS;
+    ctx.fillText('SPARK', P + labW + gap, top - 22);
+    ctx.fillText('STEADY', P + labW + 2 * gap + cellW, top - 22);
+    MODE_ORDER.forEach((m, row) => {
+      const ry = top + row * (rowH + gap);
+      ctx.fillStyle = m === r.side ? '#EDB266' : '#aaa397'; ctx.font = '600 32px ' + SANS;
+      ctx.fillText(MODES[m].label, P, ry + rowH / 2 + 11);
+      ['spark', 'steady'].forEach((e, col) => {
+        const k = m + '_' + e, x = P + labW + gap + col * (cellW + gap), me = k === r.key;
+        rr(ctx, x, ry, cellW, rowH, 22);
+        ctx.fillStyle = me ? '#E0913A' : 'rgba(255,255,255,.06)'; ctx.fill();
+        if (!me) { ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.fillStyle = me ? '#1a1206' : '#f6f2ea'; ctx.font = '500 36px Satoshi, ' + SANS;
+        ctx.fillText(ARCH[k].name.replace(/^The /, ''), x + 26, ry + rowH / 2 + 12);
+      });
+    });
+
+    const foot = top + 4 * rowH + 3 * gap + 120;
+    ctx.fillStyle = '#f6f2ea'; ctx.font = '500 54px Satoshi, ' + SANS;
+    ctx.fillText('Which creator are you?', P, foot);
+    ctx.fillStyle = '#EDB266'; ctx.font = '600 40px ' + SANS;
+    ctx.fillText('winmediastudios.com/quiz', P, foot + 62);
+
+    return new Promise(res => c.toBlob(res, 'image/png'));
+  }
+
+  function openSheet(url) {
+    lastFocus = document.activeElement;
+    $('#sheetImg').src = url; $('#sheetDl').href = url;
+    sheet.hidden = false; document.body.classList.add('locked');
+    requestAnimationFrame(() => sheet.classList.add('open'));
+    sheet.querySelector('.sheet-x').focus();
+  }
+  function closeSheet() {
+    sheet.classList.remove('open'); document.body.classList.remove('locked');
+    setTimeout(() => { sheet.hidden = true; }, reduce ? 0 : 300);
+    if (lastFocus) lastFocus.focus();
+  }
+  sheet.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeSheet));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+
+  $('#saveBtn').addEventListener('click', async () => {
+    if (!current) return;
+    const btn = $('#saveBtn'); btn.disabled = true; btn.textContent = 'Making your card…';
+    try {
+      const blob = await makeCard(current);
+      if (!blob) throw new Error('no image');
+      const file = new File([blob], 'my-creator-archetype.png', { type: 'image/png' });
+      const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], text: 'Which creator are you? winmediastudios.com/quiz' }); return; }
+        catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      blobUrl = URL.createObjectURL(blob);
+      openSheet(blobUrl);
+    } catch (_) {
+      btn.textContent = 'Couldn\'t make the image';
+      setTimeout(() => { btn.textContent = 'Save for your story'; }, 2500);
+      btn.disabled = false; return;
+    } finally {
+      if (btn.textContent === 'Making your card…') { btn.textContent = 'Save for your story'; btn.disabled = false; }
+    }
+  });
+
+  /* ---------- Start ---------- */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if (state.unlocked && complete()) { renderResult(); show('s-result'); }
+})();
+</script>
+</body>
+</html>

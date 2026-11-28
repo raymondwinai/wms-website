@@ -582,6 +582,7 @@
           <span class="pick-go" aria-hidden="true">→</span>
         </a>
       </div>
+      <p class="mt-5 text-center"><a href="quiz.html" class="lnk text-[14.5px] font-semibold"><span class="soft">Not sure which fits?</span> Take the 2-minute quiz →</a></p>
     </nav>
     <div class="hero-stats mt-14 md:mt-20 reveal">
       <div><div class="t-figure">2022</div><div class="hint mt-1.5">Founded in Singapore</div></div>
@@ -1193,8 +1194,20 @@
       dialog.scrollTop = 0;
     }
 
+    // Someone who took the creator quiz (quiz.html) has already given their details; fill them in.
+    function prefillFromQuiz(){
+      try {
+        const d = JSON.parse(localStorage.getItem('wms_lead') || 'null');
+        if (!d) return;
+        if (!form.bkName.value && d.name) form.bkName.value = d.name;
+        if (!form.bkPhone.value && d.phone) form.bkPhone.value = d.phone;
+        if (!form.bkEmail.value && d.email) form.bkEmail.value = d.email;
+      } catch (_) {}
+    }
+
     function openModal(){
       lastFocus = document.activeElement;
+      prefillFromQuiz();
       if (!selectedDate){ view = new Date(); view.setDate(1); view.setHours(0,0,0,0); }
       bkErr.hidden = true;
       renderCal(); updateStep1(); showStep('1');
@@ -1220,9 +1233,10 @@
       el.addEventListener('click', e=>{ e.preventDefault(); preselect(el.getAttribute('data-interest')); openModal(); });
     });
     modal.querySelectorAll('[data-close]').forEach(el=> el.addEventListener('click', closeModal));
-    // Other pages link to index.html#call-coaching (or #call) to open this form straight away.
-    if (/^#call(-coaching)?$/.test(location.hash)){
+    // Other pages link to index.html#call-coaching, #call-done-for-you (or #call) to open this form straight away.
+    if (/^#call(-coaching|-done-for-you)?$/.test(location.hash)){
       if (location.hash === '#call-coaching') preselect('Coaching');
+      if (location.hash === '#call-done-for-you') preselect('Done-for-you content');
       try { history.replaceState(null, '', location.pathname + '#contact'); } catch (_) {}
       document.getElementById('contact').scrollIntoView();
       openModal();
