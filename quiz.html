@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Which creator are you? The Creator Archetype quiz | Win Media Studios</title>
+<title>Which creator are you? | Creator Archetype</title>
 <meta name="description" content="Eight quick questions. Find your creator archetype, the famous creators you're most like, and the content formats that suit you. Free, about 2 minutes." />
 <link rel="canonical" href="https://winmediastudios.com/quiz" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://winmediastudios.com/quiz" />
-<meta property="og:site_name" content="Win Media Studios" />
+<meta property="og:site_name" content="Creator Archetype" />
 <meta property="og:title" content="There are 8 kinds of creator. Which one are you?" />
 <meta property="og:description" content="Find your creator archetype, the famous creators you're most like, and the content that suits you. Free, about 2 minutes." />
 <meta property="og:image" content="https://winmediastudios.com/assets/studio/reel-poster.jpg" />
@@ -131,6 +131,19 @@
   .nav-link:hover{ color:var(--ink); }
   .nav-link:active{ opacity:.6; }
   .nav-link:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+  /* creatorarchetype.com wordmark, with "Powered by Win Media Studios" underneath */
+  .brand{ display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+  .brand-name{ display:inline-block; border-radius:6px; font:500 18px/1 var(--display); letter-spacing:-.02em; color:var(--ink);
+    transition:opacity .2s ease, transform .3s var(--spring); }
+  .brand-name b{ font-weight:500; color:var(--accent-ink); }
+  .brand-by{ display:inline-block; border-radius:4px; font-size:11px; line-height:1; letter-spacing:.02em; color:var(--dim);
+    transition:opacity .2s ease, transform .3s var(--spring); }
+  .brand-name:hover{ opacity:.8; }
+  .brand-by:hover{ color:var(--ink); }
+  .brand-name:active, .brand-by:active{ opacity:.6; transform:scale(.97); }
+  .brand-name:focus-visible, .brand-by:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+  .ca{ display:grid; place-items:center; width:24px; height:24px; border-radius:50%; font:600 9.5px/1 var(--display); letter-spacing:.02em;
+    color:var(--on-accent); background:var(--accent); }
 
   /* ---------- ON SET: the studio reel behind the quiz, viewfinder corners and a camera HUD ---------- */
   .stage{ position:fixed; inset:0; z-index:-2; transition:opacity .6s ease; }
@@ -173,12 +186,12 @@
   @media (min-width:768px){ .cast{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; } }
   .castc{ position:relative; padding:10px 10px 14px; border-radius:20px; background:var(--card); border:1px solid var(--hair); box-shadow:var(--lift-1); }
   .castc .fig{ position:relative; display:flex; align-items:flex-end; justify-content:center; aspect-ratio:4/5; overflow:hidden; border-radius:14px;
-    background:radial-gradient(70% 55% at 50% 45%, rgba(224,145,58,.22), transparent 70%), #0d0c0b; }
+    background:radial-gradient(70% 55% at 50% 45%, rgba(255,255,255,.06), transparent 70%), #0d0c0b; }
   .castc .fig img{ height:97%; width:auto; max-width:none; object-fit:contain; }
   .castc .nm{ display:block; margin-top:12px; padding:0 4px; font:500 17px/1.2 var(--display); letter-spacing:-.015em; }
   .castc .mm{ display:block; margin-top:2px; padding:0 4px; font:600 10.5px/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); }
   .castc .lk{ display:block; margin-top:4px; padding:0 4px; font-size:12.5px; color:var(--dim); }
-  .castc.me{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), 0 24px 50px -28px rgba(224,145,58,.7); }
+  .castc.me{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   .castc .you{ position:absolute; top:18px; left:18px; z-index:2; }
   .glyph{ display:grid; place-items:center; align-self:center; width:46%; aspect-ratio:1; border-radius:50%; color:var(--accent-ink);
     background:rgba(224,145,58,.08); border:1px solid rgba(224,145,58,.35); }
@@ -213,7 +226,7 @@
   .slate.clapped .clap{ transform:rotate(0); }
   .clap-base{ height:16px; margin-top:3px; background:repeating-linear-gradient(60deg, #141210 0 20px, var(--accent) 20px 40px); }
   .slate-body{ padding:16px 20px 18px; border-radius:0 0 16px 16px; background:#141210; border:1px solid rgba(255,255,255,.14); border-top:0;
-    box-shadow:0 40px 80px -40px rgba(0,0,0,.9), 0 30px 60px -40px rgba(224,145,58,.4); }
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.9); }
   .s-row{ display:grid; grid-template-columns:64px 1fr; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.1); align-items:baseline; }
   .s-row:last-child{ border-bottom:0; }
   .s-row span{ font:600 10.5px/1 var(--mono); letter-spacing:.12em; color:var(--accent-ink); }
@@ -235,8 +248,8 @@
 
   /* ---------- RESULT: the reel ---------- */
   .reel{ position:relative; isolation:isolate; overflow:hidden; width:100%; max-width:420px; margin:0 auto; aspect-ratio:9/16; border-radius:30px;
-    background:radial-gradient(65% 42% at 50% 36%, rgba(224,145,58,.26), transparent 72%), #0a0a0a; border:1px solid rgba(255,255,255,.12);
-    box-shadow:0 50px 90px -50px rgba(0,0,0,.95), 0 40px 80px -50px rgba(224,145,58,.4); }
+    background:radial-gradient(65% 42% at 50% 36%, rgba(255,255,255,.06), transparent 72%), #0a0a0a; border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 50px 90px -50px rgba(0,0,0,.95); }
   .reel-media{ position:absolute; z-index:1; left:0; right:0; top:5%; height:66%; display:flex; justify-content:center; align-items:flex-end; }
   .reel-media img{ height:100%; width:auto; max-width:none; object-fit:contain; }
   .reel-media video{ height:108%; width:auto; max-width:none;
@@ -291,7 +304,7 @@
   .famc .ph::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,.85), rgba(10,10,10,0) 45%); }
   .famc .nm{ position:absolute; z-index:1; left:12px; right:12px; bottom:11px; font:500 17px/1.2 var(--display); letter-spacing:-.01em; }
   .famc .ini{ display:grid; place-items:center; width:100%; height:100%; font:500 46px/1 var(--display); color:var(--accent-ink);
-    background:radial-gradient(70% 60% at 50% 40%, rgba(224,145,58,.22), transparent 70%), #141210; }
+    background:radial-gradient(70% 60% at 50% 40%, rgba(255,255,255,.06), transparent 70%), #141210; }
   .famc .cr{ margin-top:7px; font-size:11.5px; line-height:1.4; color:var(--dim); }
   .famc .cr a{ color:var(--mute); border-radius:3px; text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(170,163,151,.4); transition:opacity .2s ease; }
   .famc .cr a:hover{ color:var(--ink); }
@@ -352,10 +365,13 @@
 
 <header class="nav">
   <nav class="wrap h-[60px] flex items-center justify-between gap-6" aria-label="Site">
+    <div class="brand">
+      <a href="quiz.html" class="brand-name" aria-label="Creator Archetype, start again">creatorarchetype<b>.com</b></a>
+      <a href="index.html" class="brand-by">Powered by Win Media Studios</a>
+    </div>
     <a href="index.html" class="logo-link" aria-label="Win Media Studios home">
-      <img src="assets/brand/logo-white.png" alt="Win Media Studios" class="h-[24px] w-auto block" width="65" height="24" />
+      <img src="assets/brand/logo-white.png" alt="Win Media Studios" class="h-[22px] w-auto block opacity-80" width="60" height="22" />
     </a>
-    <a href="index.html" class="nav-link">winmediastudios.com</a>
   </nav>
 </header>
 
@@ -465,7 +481,7 @@
           <div class="reel-media" id="rMedia"></div>
           <div class="reel-grad"></div>
           <div class="reel-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="reel-tag" aria-hidden="true"><img src="assets/brand/icon-192.png" alt="" />winmediastudios · Creator Archetype</div>
+          <div class="reel-tag" aria-hidden="true"><span class="ca">CA</span>creatorarchetype.com</div>
           <div class="reel-text">
             <div class="eyebrow" id="rHello">Your creator archetype</div>
             <h1 class="reel-name" id="rName" tabindex="-1" data-focus>The Confidant</h1>
@@ -586,7 +602,7 @@
 
 <footer class="border-t border-[var(--hair)]" id="foot">
   <div class="wrap py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 hint">
-    <span>© <span id="year">2026</span> Win Media Studios</span>
+    <span>© <span id="year">2026</span> creatorarchetype.com · Powered by <a href="index.html" class="nav-link !text-[13px] !text-[var(--mute)]">Win Media Studios</a></span>
     <span class="flex flex-wrap gap-x-5 gap-y-1">
       <a href="index.html#services" class="nav-link !text-[13px]">Done for you</a>
       <a href="coaching.html" class="nav-link !text-[13px]">Coaching</a>
@@ -1338,14 +1354,17 @@
 
     ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
     let g = ctx.createRadialGradient(540, 700, 0, 540, 700, 520);
-    g.addColorStop(0, 'rgba(224,145,58,.42)'); g.addColorStop(1, 'rgba(224,145,58,0)');
+    g.addColorStop(0, 'rgba(255,255,255,.07)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     // Instagram covers roughly the top and bottom 250px of a story, so everything sits between them.
-    const logo = await loadImg('assets/brand/logo-white.png');
-    if (logo) ctx.drawImage(logo, P, 250, 52 * logo.width / logo.height, 52);
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#EDB266'; ctx.font = '600 28px ' + SANS; ctx.textAlign = 'right';
+    ctx.font = '500 40px Satoshi, ' + SANS; ctx.fillStyle = '#f6f2ea';
+    ctx.fillText('creatorarchetype', P, 290);
+    ctx.fillStyle = '#EDB266'; ctx.fillText('.com', P + ctx.measureText('creatorarchetype').width, 290);
+    ctx.fillStyle = '#857f75'; ctx.font = '500 22px ' + SANS;
+    ctx.fillText('Powered by Win Media Studios', P, 326);
+    ctx.fillStyle = '#EDB266'; ctx.font = '600 26px ' + SANS; ctx.textAlign = 'right';
     ctx.fillText('MY CREATOR ARCHETYPE', W - P, 290); ctx.textAlign = 'left';
 
     // the character
@@ -1393,8 +1412,8 @@
 
     ctx.fillStyle = '#f6f2ea'; ctx.font = '500 52px Satoshi, ' + SANS; ctx.textAlign = 'center';
     ctx.fillText('Which creator are you?', W / 2, 1600);
-    ctx.fillStyle = '#EDB266'; ctx.font = '600 38px ' + SANS;
-    ctx.fillText('winmediastudios.com/quiz', W / 2, 1656);
+    ctx.fillStyle = '#EDB266'; ctx.font = '600 40px ' + SANS;
+    ctx.fillText('creatorarchetype.com', W / 2, 1656);
     ctx.textAlign = 'left';
 
     return new Promise(res => c.toBlob(res, 'image/png'));
@@ -1424,7 +1443,7 @@
       const file = new File([blob], 'my-creator-archetype.png', { type: 'image/png' });
       const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], text: 'Which creator are you? winmediastudios.com/quiz' }); return; }
+        try { await navigator.share({ files: [file], text: 'Which creator are you? creatorarchetype.com' }); return; }
         catch (err) { if (err && err.name === 'AbortError') return; }
       }
       if (blobUrl) URL.revokeObjectURL(blobUrl);
