@@ -14,7 +14,9 @@
  *
  * Confirming a PayNow payment: open the sheet and change that booking's Status from
  * PENDING to PAID. The client is then emailed their confirmation and calendar invite.
- * Changing Status to CANCELLED frees the slot.
+ * You get an email about an hour before an unpaid PayNow hold runs out. If it has already
+ * run out (EXPIRED), marking it PAID still confirms it, as long as nobody else has booked
+ * that time since. Changing Status to CANCELLED frees the slot.
  *
  * Setup steps are in apps-script/studio/README.md.
  */
@@ -49,6 +51,7 @@ const CFG = {
   EXTRA_HOUR_SGD: 220,
 
   PAYNOW_HOLD_HOURS: 12,
+  HOLD_REMINDER_MIN: 60,           // you're emailed this long before an unpaid PayNow hold runs out
   CARD_HOLD_MIN: 35,               // Stripe Checkout lasts 31 min; a little margin on top
   MAX_ACTIVE_HOLDS_PER_CLIENT: 2,  // stops one person tying up the calendar with unpaid holds
 
@@ -81,6 +84,7 @@ const TZ_OFFSET = '+08:00';        // Singapore has no daylight saving
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
 const TOUR_PREFIX = 'Tour · ';
+const REMINDER_LOG = 'Expiry reminder emailed to you';   // written to the Log column so it's sent once
 
 const STATUS = { PENDING: 'PENDING', PAID: 'PAID', TOUR: 'TOUR', CANCELLED: 'CANCELLED', EXPIRED: 'EXPIRED' };
 const COLS = ['Ref', 'Created', 'Status', 'Type', 'Payment', 'Start', 'End', 'Hours', 'Set', 'Amount (SGD)',
@@ -437,14 +441,12 @@ function tour_(p) {
     if (conflicts_(r.start, r.end, busy)) fail_('SLOT_TAKEN', 'That tour time has just gone. Please pick another.');
     const ref = newRef_();
     const label = fmtRange_(r.start, r.end);
-    const ev = studioCal_().createEvent(TOUR_PREFIX + r.name, new Date(r.start), new Date(r.end), {
-      description: 'Free studio tour · Ref ' + ref + '\nEmail: ' + r.email + '\nPhone: ' + r.phone + (r.notes ? '\nNotes: ' + r.notes : ''),
-      location: CFG.ADDRESS, guests: r.email, sendInvites: true
-    });
+    const eventId = insertStudioEvent_(TOUR_PREFIX + r.name, r.start, r.end,
+      'Free studio tour · Ref ' + ref + '\nEmail: ' + r.email + '\nPhone: ' + r.phone + (r.notes ? '\nNotes: ' + r.notes : ''), r.email);
     sheet_().appendRow(rowFor_({
       ref: ref, created: new Date(now), status: STATUS.TOUR, type: 'Tour', payment: 'Free', start: new Date(r.start), end: new Date(r.end),
       hours: '', set: '', amount: 0, name: r.name, email: r.email, phone: r.phone, notes: r.notes,
-      holdUntil: '', eventId: ev.getId(), session: '', token: '', log: 'Booked ' + fmtStamp_(now)
+      holdUntil: '', eventId: eventId, session: '', token: '', log: 'Booked ' + fmtStamp_(now)
     }));
     bumpAvail_();
     try { mailClient_(r.email, 'Your WMS Studio tour · ' + label, 'Your studio tour is booked.', [
@@ -619,18 +621,30 @@ function confirmPaid_(row, via) {
   const ref = v[C['Ref']], label = fmtRange_(start, end);
 
   deleteEvent_(v[C['Event ID']]);
-  const ev = studioCal_().createEvent(
-    '🎙 Studio · ' + r.name + ' · ' + r.hours + 'h · ' + setLabel_(r.set), new Date(start), new Date(end),
-    { description: eventDescription_(ref, r, 'PAID (' + via + ')'), location: CFG.ADDRESS, guests: r.email, sendInvites: true });
-  updateRow_(row, { 'Status': STATUS.PAID, 'Event ID': ev.getId(), 'Hold until': '' }, 'Paid · ' + via);
+  const eventId = insertStudioEvent_('🎙 Studio · ' + r.name + ' · ' + r.hours + 'h · ' + setLabel_(r.set), start, end,
+    eventDescription_(ref, r, 'PAID (' + via + ')'), r.email);
+  updateRow_(row, { 'Status': STATUS.PAID, 'Event ID': eventId, 'Hold until': '' }, 'Paid · ' + via);
   bumpAvail_();
 
-  try { mailClient_(r.email, 'You\'re booked at WMS Studio · ' + label, 'You\'re booked. See you in the studio.', [
-    ['When', label], ['Set', setLabel_(r.set)], ['Session', r.hours + (r.hours > 1 ? ' hours' : ' hour')],
-    ['Paid', '$' + r.amount + ' (no GST)'], ['Where', CFG.ADDRESS], ['Reference', ref]],
-    'Your calendar invite is on its way. Your engineer will have the set dressed and lit when you arrive. ' +
-    'Need to reschedule? WhatsApp us on ' + CFG.WHATSAPP_DISPLAY + ' at least 48 hours before your start time and it\'s free. ' +
-    'Inside 48 hours, or if you don\'t show, the payment is forfeited.', CFG.MAPS_LINK); } catch (err) { console.error(err); }
+  // Whether the confirmation went out is written to the Log column, and you're emailed if it didn't.
+  try {
+    const quota = MailApp.getRemainingDailyQuota();
+    mailClient_(r.email, 'You\'re booked at WMS Studio · ' + label, 'You\'re booked. See you in the studio.', [
+      ['When', label], ['Set', setLabel_(r.set)], ['Session', r.hours + (r.hours > 1 ? ' hours' : ' hour')],
+      ['Paid', '$' + r.amount + ' (no GST)'], ['Where', CFG.ADDRESS], ['Reference', ref]],
+      'Your calendar invite is on its way. Your engineer will have the set dressed and lit when you arrive. ' +
+      'Need to reschedule? WhatsApp us on ' + CFG.WHATSAPP_DISPLAY + ' at least 48 hours before your start time and it\'s free. ' +
+      'Inside 48 hours, or if you don\'t show, the payment is forfeited.', CFG.MAPS_LINK);
+    console.log('Confirmation ' + ref + ' sent to ' + r.email + ' (daily mail quota ' + quota + ' -> ' + MailApp.getRemainingDailyQuota() + ')');
+    appendLog_(row, 'Confirmation emailed to ' + r.email);
+  } catch (err) {
+    console.error('confirmation mail', err);
+    const why = String((err && err.message) || err).slice(0, 200);
+    appendLog_(row, 'Confirmation email FAILED: ' + why);
+    try { mailOwner_('Confirmation email failed · ' + r.name + ' · ' + label,
+      ['The booking is confirmed and the calendar invite has gone out, but the confirmation email to ' + r.email + ' could not be sent:',
+       why, '', 'Ref: ' + ref, 'When: ' + label, 'Please email or WhatsApp the client yourself.']); } catch (err2) { console.error(err2); }
+  }
   if (r.payment === 'card') {
     try { mailOwner_('New studio booking (paid by card) · ' + r.name + ' · ' + label,
       ['Ref: ' + ref, 'When: ' + label, 'Set: ' + setLabel_(r.set), 'Paid: $' + r.amount, 'Name: ' + r.name, 'Email: ' + r.email,
@@ -638,8 +652,42 @@ function confirmPaid_(row, via) {
   }
 }
 
+/* Marking an EXPIRED or CANCELLED session PAID confirms it again, as long as no other studio
+   booking has taken that time since. If one has, the status goes back and you're emailed. */
+function reconfirmPaid_(row, prev) {
+  const v = row.v;
+  if (v[C['Type']] !== 'Session' || !(v[C['Start']] instanceof Date) || !(v[C['End']] instanceof Date)) return;
+  const start = v[C['Start']].getTime(), end = v[C['End']].getTime();
+  if (studioClash_(start, end, v[C['Event ID']])) {
+    updateRow_(row, { 'Status': prev }, 'Not confirmed: another booking now has this time');
+    try { mailOwner_('Not confirmed · ' + v[C['Name']] + ' · ' + fmtRange_(start, end), [
+      'You marked ' + v[C['Ref']] + ' PAID, but another studio booking now has that time, so it was not confirmed and its Status went back to ' + prev + '.',
+      '', 'To confirm it anyway, free the time in the WMS Studio calendar (or change the row\'s Start and End to a free time), then mark it PAID again.',
+      sheetUrl_()]); } catch (err) { console.error(err); }
+    return;
+  }
+  confirmPaid_(row, (v[C['Payment']] === 'PayNow' ? 'PayNow, ' : '') + 'confirmed in sheet after ' + prev.toLowerCase());
+}
+
+/* Emails you once, about an hour before an unpaid PayNow hold runs out. */
+function remindHold_(row, until) {
+  const v = row.v;
+  const digits = String(v[C['Phone']]).replace(/\D/g, '');
+  try {
+    mailOwner_('PayNow hold runs out at ' + fmtTime_(until) + ' · ' + v[C['Name']] + ' · $' + v[C['Amount (SGD)']], [
+      'This PayNow booking is released at ' + fmtStamp_(until) + ' unless it is marked PAID.', '',
+      'Ref: ' + v[C['Ref']], 'When: ' + fmtRange_(v[C['Start']].getTime(), v[C['End']].getTime()),
+      'Amount: $' + v[C['Amount (SGD)']], 'Name: ' + v[C['Name']],
+      'Phone: ' + v[C['Phone']] + (digits ? ' (WhatsApp: https://wa.me/' + digits + ')' : ''), '',
+      'If the payment has landed, change its Status to PAID in the sheet:', sheetUrl_(), '',
+      'If it runs out first, the client is emailed that the slot was released. You can still mark it PAID afterwards: ' +
+      'it is confirmed again as long as nobody else has booked that time.']);
+    appendLog_(row, REMINDER_LOG);
+  } catch (err) { console.error('hold reminder', err); }
+}
+
 /* Runs every 15 minutes (installed by setup). Confirms card payments that landed without the
-   client returning to the site, and releases holds that ran out. */
+   client returning to the site, reminds you before PayNow holds run out, and releases holds that ran out. */
 function expireHolds() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
@@ -666,6 +714,9 @@ function expireHolds() {
             'We didn\'t receive payment in time, so we\'ve freed the slot. If you\'ve already paid, WhatsApp us on ' +
             CFG.WHATSAPP_DISPLAY + ' and we\'ll sort it out. You can book again anytime at ' + CFG.SITE_URL); } catch (err) { console.error(err); }
         }
+      } else if (until && v[C['Payment']] === 'PayNow' && until - now <= CFG.HOLD_REMINDER_MIN * MIN &&
+                 String(v[C['Log']]).indexOf(REMINDER_LOG) < 0) {
+        remindHold_(row, until);
       }
     });
   } finally {
@@ -684,6 +735,8 @@ function onSheetEdit(e) {
     const next = String(e.value || '').toUpperCase(), prev = String(e.oldValue || '').toUpperCase();
     if (next === STATUS.PAID && prev === STATUS.PENDING) {
       confirmPaid_(row, row.v[C['Payment']] === 'PayNow' ? 'PayNow, confirmed in sheet' : 'confirmed in sheet');
+    } else if (next === STATUS.PAID && (prev === STATUS.EXPIRED || prev === STATUS.CANCELLED)) {
+      reconfirmPaid_(row, prev);
     } else if (next === STATUS.CANCELLED && prev !== STATUS.CANCELLED) {
       deleteEvent_(row.v[C['Event ID']]);
       appendLog_(row, 'Cancelled in sheet, slot released');
@@ -805,6 +858,30 @@ function studioCal_() {
 function deleteEvent_(id) {
   if (!id) return;
   try { const ev = studioCal_().getEventById(id); if (ev) ev.deleteEvent(); } catch (err) { console.error('delete event', err); }
+}
+
+/* Adds an event to the WMS Studio calendar through the Calendar API rather than CalendarApp:
+   on this Workspace CalendarApp adds a Google Meet link to any event with guests, and studio
+   sessions are in person. Returns the iCalUID, the same id CalendarApp uses, so
+   deleteEvent_ and getEventById keep working. */
+function insertStudioEvent_(summary, startMs, endMs, description, guestEmail) {
+  const ev = Calendar.Events.insert({
+    summary: summary, description: description, location: CFG.ADDRESS,
+    start: { dateTime: new Date(startMs).toISOString(), timeZone: TZ },
+    end: { dateTime: new Date(endMs).toISOString(), timeZone: TZ },
+    attendees: guestEmail ? [{ email: guestEmail }] : []
+  }, studioCal_().getId(), { sendUpdates: guestEmail ? 'all' : 'none' });
+  return ev.iCalUID;
+}
+
+/* True if another event on the WMS Studio calendar, with its reset time, overlaps [s, e].
+   Only the studio calendar counts here, not your personal busy times. */
+function studioClash_(s, e, ownEventId) {
+  const pad = CFG.TURNOVER_MIN * MIN;
+  const busy = studioCal_().getEvents(new Date(s - pad), new Date(e + pad))
+    .filter(function (ev) { return !ownEventId || ev.getId() !== ownEventId; })
+    .map(function (ev) { return { s: ev.getStartTime().getTime(), e: ev.getEndTime().getTime(), pad: isTour_(ev.getTitle()) ? 0 : pad }; });
+  return conflicts_(s, e, busy);
 }
 function eventDescription_(ref, r, statusLine) {
   return ['Ref: ' + ref, 'Status: ' + statusLine, 'Name: ' + r.name, 'Email: ' + r.email, 'Phone: ' + r.phone,

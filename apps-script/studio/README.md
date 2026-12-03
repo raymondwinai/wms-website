@@ -44,7 +44,8 @@ discovery-call form), so changes here can't break that form.
 
 | You want to… | Do this |
 |---|---|
-| Confirm a PayNow payment | When it lands in your bank, change the booking's **Status** to **PAID** in the sheet. The client is emailed their confirmation and calendar invite automatically. |
+| Confirm a PayNow payment | When it lands in your bank, change the booking's **Status** to **PAID** in the sheet (in the sheet itself: edits made through the Sheets API don't run the script). The client is emailed their confirmation and calendar invite automatically, and the **Log** column says whether the email went out. You get a reminder email about an hour before an unpaid hold runs out. |
+| Confirm a payment after the hold ran out | Change the **EXPIRED** status to **PAID**. It's confirmed the same way, as long as no other studio booking has taken that time. If one has, the status goes back to EXPIRED and you're emailed. A **CANCELLED** booking works the same way. |
 | Block studio time (a client shoot, maintenance) | Add an event to the **WMS Studio** calendar. Those hours, plus the 1-hour reset either side, disappear from the website. |
 | Cancel a booking | Change **Status** to **CANCELLED**. The slot frees up. Refund card payments in Stripe, PayNow by bank transfer. |
 | Reschedule | Move the event in the **WMS Studio** calendar; the website follows the calendar. Update the row's Start/End so your records match. |
@@ -53,9 +54,14 @@ discovery-call form), so changes here can't break that form.
 ## What it sends
 
 - **Client:** PayNow instructions when a slot is held, a confirmation and calendar invite when paid,
-  and a note if an unpaid hold is released. Tour bookings get an invite straight away.
-- **You:** an email for every PayNow hold (so you know to watch for the payment), every card booking,
-  and every tour.
+  and a note if an unpaid hold is released. Tour bookings get an invite straight away. Invites are
+  created through the Calendar API, so they don't get a Google Meet link.
+- **You:** an email for every PayNow hold (so you know to watch for the payment), a reminder about an
+  hour before an unpaid PayNow hold runs out, every card booking, every tour, and a warning if a
+  client's confirmation email can't be sent.
+
+The time-based job and the sheet trigger run whatever code is saved in the editor (the "Head"
+version), not the deployed web app version, so saving `Code.gs` changes them straight away.
 
 Emails go out from your Google account. Personal Gmail allows about 100 recipients a day, which
 covers roughly 30 bookings a day.
